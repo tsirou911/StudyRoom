@@ -10,7 +10,7 @@ R-04,FR-14,Functional suitability,Must,δοκιμή,AT-NS-01;AT-NS-02;AT-NS-03,I
 R-04,FR-15,Functional suitability,Must,δοκιμή,AT-NS-01;AT-NS-04;AT-NS-05,IT-NS-04..05,planned,correctness
 R-04,FR-21,Functional suitability,Must,δοκιμή,AT-NS-06,IT-NS-06,planned,correctness
 R-04,FR-32,Interaction capability,Should,δοκιμή+επίδειξη,-,UX-02,planned,self-descriptiveness
-R-05,FR-03,Functional suitability,Must,δοκιμή,AT-DL-01,IT-DL-01;TC-BB-23,planned,correctness
+R-05,FR-03,Functional suitability,Must,δοκιμή,AT-DL-01;AT-DL-02,IT-DL-01;TC-BB-23,planned,correctness
 R-05,FR-04,Functional suitability,Must,δοκιμή,AT-DL-01,IT-DL-02,planned,correctness
 R-06,FR-07,Functional suitability,Must,δοκιμή,-,UT-CAP-01,planned,correctness
 R-06,FR-08,Functional suitability,Must,δοκιμή,-,UT-CAP-02,planned,correctness
@@ -39,7 +39,7 @@ R-16,NFR-16,Maintainability,Should,επιθεώρηση,-,UT-PARAM-01,planned,mo
 R-17,FR-22,Functional suitability,Must,δοκιμή,AT-NS-07,IT-NS-07,planned,completeness
 R-18,FR-10,Functional suitability,Must,δοκιμή,AT-CI-07,IT-CI-07;TC-BB-17;TC-BB-18,planned,correctness
 R-18,FR-12,Functional suitability,Must,δοκιμή,AT-CI-07,IT-CI-07,planned,correctness
-R-19,FR-35,Security,Must,δοκιμή,AT-NS-02,IT-NS-08,planned,non-repudiation
+R-19,FR-35,Security,Must,δοκιμή,AT-NS-02,IT-NS-08,planned,accountability
 R-19,FR-13,Functional suitability,Must,δοκιμή,AT-NS-06,IT-NS-06;TC-BB-14;TC-BB-15,planned,correctness
 R-20,FR-28,Compatibility,Must,δοκιμή,AT-OP-02,IT-EXAM-01,planned,interoperability
 R-20,NFR-17,Functional suitability,Must,δοκιμή,-,IT-EXAM-02,planned,correctness
