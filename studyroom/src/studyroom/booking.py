@@ -108,6 +108,15 @@ def cancel_booking(booking_id, student_id, now=None) -> Booking:
     else:
         booking.status = LATE_CANCEL
         apply_penalties(student_id, now)
+
+    from . import waitlist
+
+    waitlist.process(
+        booking.room_code,
+        booking.start.date(),
+        now=now,
+    )
+
     return booking
 
 

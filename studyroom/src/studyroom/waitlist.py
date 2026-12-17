@@ -167,3 +167,57 @@ def expire(now=None):
             expired.append(entry)
 
     return expired
+
+def process(room_code, day, now=None):
+    if now is None:
+        now = dependencies.clock.now()
+
+    promoted = []
+
+    for entry in entries(room_code, day):
+        if entry.status != "waiting":
+            continue
+
+        if entry.start - now <= timedelta(minutes=30):
+            entry.status = "expired"
+            continue
+
+        end = entry.start + timedelta(hours=entry.hours)
+
+        occupied = any(
+            b.is_live()
+            and b.overlaps(entry.start, end)
+            for b in store.bookings_for_room(
+                room_code, day
+            )
+        )
+
+        if occupied:
+            continue
+
+        error = booking.validate_booking(
+            entry.student_id,
+            entry.room_code,
+            entry.start,
+            entry.hours,
+            entry.members,
+            now=now,
+        )
+
+        if error:
+            continue
+
+        new_booking = booking.create_booking(
+            entry.student_id,
+            entry.room_code,
+            entry.start,
+            hours=entry.hours,
+            members=entry.members,
+            now=now,
+        )
+
+        entry.booking_id = new_booking.id
+        entry.status = "booked"
+        promoted.append(entry)
+
+    return promoted
