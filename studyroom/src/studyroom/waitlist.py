@@ -71,6 +71,19 @@ def join(
     if error:
         raise booking.BookingError(error)
 
+    duplicate = any(
+        entry.student_id == student_id
+        and entry.room_code == room_code
+        and entry.start == start
+        and entry.status == "waiting"
+        for entry in _ENTRIES
+    )
+
+    if duplicate:
+        raise booking.BookingError(
+            "\u03a5\u03c0\u03ac\u03c1\u03c7\u03b5\u03b9 \u03ae\u03b4\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae \u03c3\u03b5 \u03b1\u03bd\u03b1\u03bc\u03bf\u03bd\u03ae."
+        )
+
     entry = WaitlistEntry(
         student_id=student_id,
         room_code=room_code,
