@@ -262,3 +262,109 @@ def test_join_waiting_limit(fixed_now, fake_sender, existing):
     assert waiting == previous
     assert len(fake_sender.messages) == messages_before
     assert store.bookings_for_student("1001") == []
+
+
+def test_entries_fifo_order(fixed_now):
+    """TC-WL-07: KR18 - FIFO regardless of requested slot."""
+
+    room_code = "\u0392-1"
+
+    early = fixed_now + timedelta(hours=2)
+    middle = fixed_now + timedelta(hours=4)
+    late = fixed_now + timedelta(hours=6)
+
+    booking.create_booking(
+        "1002", room_code, early, now=fixed_now
+    )
+    booking.create_booking(
+        "1002", room_code, middle, now=fixed_now
+    )
+    booking.create_booking(
+        "1003", room_code, late, now=fixed_now
+    )
+
+    first = waitlist.join(
+        "1001", room_code, late, now=fixed_now
+    )
+
+    second = waitlist.join(
+        "1003", room_code, early,
+        now=fixed_now + timedelta(minutes=1)
+    )
+
+    third = waitlist.join(
+        "1004", room_code, middle,
+        now=fixed_now + timedelta(minutes=2)
+    )
+
+    assert waitlist.entries(
+        room_code, early.date()
+    ) == [first, second, third]
+
+    assert first.created_at < second.created_at
+    assert second.created_at < third.created_at
+
+
+def test_entries_isolate_rooms(fixed_now):
+    """TC-WL-08: KR18 - Independent room queues."""
+
+    room_a = "\u0392-1"
+    room_b = "\u0392-2"
+    start = fixed_now + timedelta(hours=2)
+
+    booking.create_booking(
+        "1002", room_a, start, now=fixed_now
+    )
+    booking.create_booking(
+        "1003", room_b, start, now=fixed_now
+    )
+
+    first = waitlist.join(
+        "1001", room_a, start, now=fixed_now
+    )
+
+    second = waitlist.join(
+        "1001", room_b, start, now=fixed_now
+    )
+
+    third = waitlist.join(
+        "1004", room_a, start, now=fixed_now
+    )
+
+    assert waitlist.entries(
+        room_a, start.date()
+    ) == [first, third]
+
+    assert waitlist.entries(
+        room_b, start.date()
+    ) == [second]
+
+
+def test_entries_fifo_same_timestamp(fixed_now):
+    """TC-WL-09: KR18 - FIFO with equal timestamps."""
+
+    room_code = "\u0392-1"
+    start = fixed_now + timedelta(hours=2)
+
+    booking.create_booking(
+        "1002", room_code, start, now=fixed_now
+    )
+
+    first = waitlist.join(
+        "1004", room_code, start, now=fixed_now
+    )
+
+    second = waitlist.join(
+        "1001", room_code, start, now=fixed_now
+    )
+
+    third = waitlist.join(
+        "1003", room_code, start, now=fixed_now
+    )
+
+    assert first.created_at == second.created_at
+    assert second.created_at == third.created_at
+
+    assert waitlist.entries(
+        room_code, start.date()
+    ) == [first, second, third]
