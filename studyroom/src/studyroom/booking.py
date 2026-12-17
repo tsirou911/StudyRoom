@@ -1,9 +1,9 @@
-"""Κρατήσεις: έλεγχος, δημιουργία, ακύρωση, check-in, χαμένες κρατήσεις."""
+﻿"""Κρατήσεις: έλεγχος, δημιουργία, ακύρωση, check-in, χαμένες κρατήσεις."""
 
 from __future__ import annotations
 
 from datetime import datetime, timedelta
-
+from . import dependencies
 from . import notify, rules, store
 from .models import (
     ACTIVE,
@@ -23,7 +23,7 @@ class BookingError(Exception):
 def validate_booking(student_id, room_code, start, hours, members, now=None):
     """Ελέγχει αν επιτρέπεται η κράτηση. Επιστρέφει None ή το μήνυμα σφάλματος."""
     if now is None:
-        now = datetime.now()
+        now = dependencies.clock.now()
     student = store.get_student(student_id)
     room = store.get_room(room_code)
     if student is None:
@@ -83,7 +83,7 @@ def validate_booking(student_id, room_code, start, hours, members, now=None):
 
 def create_booking(student_id, room_code, start, hours=1, members=None, now=None) -> Booking:
     members = members or []
-    now = now or datetime.now()
+    now = now or dependencies.clock.now()
     error = validate_booking(student_id, room_code, start, hours, members, now)
     if error:
         raise BookingError(error)
@@ -96,7 +96,7 @@ def create_booking(student_id, room_code, start, hours=1, members=None, now=None
 
 def cancel_booking(booking_id, student_id, now=None) -> Booking:
     """Ακύρωση από τον φοιτητή (Π4, Δ2)."""
-    now = now or datetime.now()
+    now = now or dependencies.clock.now()
     booking = store.get_booking(booking_id)
     if booking is None or booking.student_id != student_id:
         raise BookingError("Δεν βρέθηκε η κράτηση")
@@ -113,7 +113,7 @@ def cancel_booking(booking_id, student_id, now=None) -> Booking:
 
 def check_in(booking_id, person_id, now=None, by_staff=False) -> Booking:
     """Check-in με QR από μέλος της ομάδας (Δ4) ή από υπάλληλο (Π6)."""
-    now = now or datetime.now()
+    now = now or dependencies.clock.now()
     booking = store.get_booking(booking_id)
     if booking is None:
         raise BookingError("Δεν βρέθηκε η κράτηση")
@@ -133,7 +133,7 @@ def check_in(booking_id, person_id, now=None, by_staff=False) -> Booking:
 
 def sweep_no_shows(now=None) -> list[Booking]:
     """Τρέχει κάθε λεπτό: σημειώνει ως χαμένες όσες δεν έκαναν check-in (Σ5)."""
-    now = now or datetime.now()
+    now = now or dependencies.clock.now()
     missed = []
     for booking in store.all_bookings():
         if booking.status == ACTIVE and now > booking.start + timedelta(minutes=rules.CHECKIN_GRACE_MINUTES):
@@ -145,6 +145,6 @@ def sweep_no_shows(now=None) -> list[Booking]:
 
 
 def my_bookings(student_id, now=None) -> list[Booking]:
-    now = now or datetime.now()
+    now = now or dependencies.clock.now()
     upcoming = [b for b in store.bookings_for_student(student_id) if b.end > now and b.is_live()]
     return sorted(upcoming, key=lambda b: b.start)

@@ -89,20 +89,11 @@ def test_block_notice_characterization(lang, subject):
     ],
 )
 def test_reminder_characterization(
-    minutes, expected, monkeypatch
+    minutes, expected
 ):
     """TC-CH-03: Existing reminder time window."""
 
-    class FixedDateTime(datetime):
-        @classmethod
-        def now(cls, tz=None):
-            return NOW
-
-    monkeypatch.setattr(
-        notify, "datetime", FixedDateTime
-    )
-
     make_booking(minutes)
 
-    assert notify.send_reminders() == expected
+    assert notify.send_reminders(now=NOW) == expected
     assert len(notify.SENT) == expected

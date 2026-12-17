@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import os
-import smtplib
 from datetime import datetime, timedelta
 from email.message import EmailMessage
-
+from . import dependencies
 from . import store
 
 SMTP_HOST = os.environ.get("STUDYROOM_SMTP", "")
@@ -22,9 +21,10 @@ def _send(to, subject, body):
     msg["Subject"] = subject
     msg.set_content(body)
     SENT.append(msg)
-    if SMTP_HOST:
-        with smtplib.SMTP(SMTP_HOST) as smtp:
-            smtp.send_message(msg)
+    sender = dependencies.email_sender
+    if sender is None:
+        sender = dependencies.SMTPEmailSender(SMTP_HOST)
+    sender.send(msg)
 
 
 def send_confirmation(student, booking):
@@ -47,9 +47,9 @@ def send_block_notice(student, cancelled):
     _send(student.email, subject, body)
 
 
-def send_reminders():
+def send_reminders(now=None):
     """Υπενθύμιση μία ώρα πριν την έναρξη. Καλείται από cron κάθε 10 λεπτά."""
-    now = datetime.now()
+    now = now or dependencies.clock.now()
     count = 0
     for b in store.all_bookings():
         if b.status == "active" and now + timedelta(minutes=50) <= b.start < now + timedelta(minutes=60):
