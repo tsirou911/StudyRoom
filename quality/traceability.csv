@@ -1,261 +1,271 @@
-﻿"risk_id","requirement_id","characteristic","priority","verification","acceptance_scenario","planned_test","status","subcharacteristic"
-"R-01","FR-06","Functional suitability","Must","δοκιμή","-","IT-CON-01","planned","correctness"
-"R-01","NFR-02","Reliability","Must","δοκιμή","-","IT-CON-02","planned","faultlessness"
-"R-02","FR-10","Functional suitability","Must","δοκιμή","AT-CI-01;AT-CI-02;AT-CI-03","IT-CI-01..03","planned","correctness"
-"R-02","FR-11","Functional suitability","Must","δοκιμή","AT-CI-04","IT-CI-04","planned","correctness"
-"R-03","FR-10","Functional suitability","Must","δοκιμή","AT-CI-02;AT-CI-03","UT-TIME-01","planned","correctness"
-"R-03","NFR-06","Maintainability","Must","δοκιμή+επιθεώρηση","-","UT-TIME-02","planned","testability"
-"R-04","FR-13","Functional suitability","Must","δοκιμή","AT-NS-02;AT-NS-06","IT-NS-02;IT-NS-06","planned","correctness"
-"R-04","FR-14","Functional suitability","Must","δοκιμή","AT-NS-01;AT-NS-02;AT-NS-03","IT-NS-01..03","planned","correctness"
-"R-04","FR-15","Functional suitability","Must","δοκιμή","AT-NS-01;AT-NS-04;AT-NS-05","IT-NS-04..05","planned","correctness"
-"R-04","FR-21","Functional suitability","Must","δοκιμή","AT-NS-06","IT-NS-06","planned","correctness"
-"R-04","FR-32","Interaction capability","Should","δοκιμή+επίδειξη","-","UX-02","planned","self-descriptiveness"
-"R-05","FR-03","Functional suitability","Must","δοκιμή","AT-DL-01;AT-DL-02","IT-DL-01","planned","correctness"
-"R-05","FR-04","Functional suitability","Must","δοκιμή","AT-DL-01","IT-DL-02","planned","correctness"
-"R-06","FR-07","Functional suitability","Must","δοκιμή","-","UT-CAP-01","planned","correctness"
-"R-06","FR-08","Functional suitability","Must","δοκιμή","-","UT-CAP-02","planned","correctness"
-"R-06","FR-09","Functional suitability","Must","δοκιμή","AT-DL-02","UT-GROUP-01;UT-GROUP-02","planned","completeness"
-"R-07","NFR-01","Performance efficiency","Must","δοκιμή","-","PT-01","planned","time behaviour"
-"R-07","NFR-12","Performance efficiency","Must","δοκιμή","-","PT-02","planned","resource utilization"
-"R-07","NFR-18","Reliability","Must","δοκιμή","-","PT-01","planned","faultlessness"
-"R-07","NFR-19","Security","Should","δοκιμή","-","SEC-RATE-01","planned","resistance"
-"R-08","NFR-03","Security","Must","δοκιμή+επιθεώρηση","-","SEC-01","planned","confidentiality"
-"R-09","FR-18","Security","Must","δοκιμή","-","IT-SSO-01","planned","authenticity"
-"R-09","FR-19","Reliability","Must","δοκιμή","-","IT-SSO-02","planned","fault tolerance"
-"R-09","NFR-05","Compatibility","Must","δοκιμή","-","IT-SSO-03","planned","interoperability"
-"R-10","FR-12","Functional suitability","Must","δοκιμή","AT-CI-05;AT-CI-06","IT-CI-05..06","planned","completeness"
-"R-10","FR-34","Interaction capability","Must","δοκιμή","AT-NS-06","IT-NS-06","planned","user error protection"
-"R-11","FR-16","Functional suitability","Must","δοκιμή","-","SEC-RBAC-01","planned","completeness"
-"R-11","FR-31","Security","Must","δοκιμή","-","SEC-ACC-01","planned","accountability"
-"R-11","FR-36","Security","Must","δοκιμή","-","SEC-RBAC-01","planned","integrity"
-"R-12","NFR-06","Maintainability","Must","δοκιμή+επιθεώρηση","-","UT-TIME-03","planned","testability"
-"R-13","FR-20","Functional suitability","Could","δοκιμή","-","IT-MAIL-01","planned","completeness"
-"R-14","FR-05","Functional suitability","Must","δοκιμή","AT-OP-01","UT-OPEN-01;UT-OPEN-02","planned","correctness"
-"R-14","FR-23","Functional suitability","Must","δοκιμή","AT-OP-01","UT-OPEN-02","planned","completeness"
-"R-15","FR-17","Functional suitability","Must","δοκιμή","-","IT-REPORT-01","planned","correctness"
-"R-15","FR-26","Security","Must","δοκιμή+επιθεώρηση","-","IT-RET-01","planned","confidentiality"
-"R-16","NFR-07","Maintainability","Must","μέτρηση","-","-","planned","analysability"
-"R-16","NFR-16","Maintainability","Should","επιθεώρηση","-","UT-PARAM-01","planned","modifiability"
-"R-17","FR-22","Functional suitability","Must","δοκιμή","AT-NS-07","IT-NS-07","planned","completeness"
-"R-18","FR-10","Functional suitability","Must","δοκιμή","AT-CI-07","IT-CI-07","planned","correctness"
-"R-18","FR-12","Functional suitability","Must","δοκιμή","-","IT-CI-05;IT-CI-06","planned","correctness"
-"R-19","FR-35","Security","Must","δοκιμή","AT-NS-02","IT-NS-08","planned","accountability"
-"R-19","FR-13","Functional suitability","Must","δοκιμή","AT-NS-06","IT-NS-06","planned","correctness"
-"R-20","FR-28","Compatibility","Must","δοκιμή","AT-OP-02","IT-EXAM-01","planned","interoperability"
-"R-20","NFR-17","Functional suitability","Must","δοκιμή","-","IT-EXAM-02","planned","correctness"
-"R-21","FR-24","Security","Must","δοκιμή+επιθεώρηση","AT-AC-01","SEC-AC-01","planned","confidentiality"
-"R-21","NFR-10","Security","Must","δοκιμή+επιθεώρηση","-","SEC-AC-02","planned","confidentiality"
-"R-21","NFR-11","Security","Must","δοκιμή","-","SEC-LOG-01","planned","confidentiality"
-"R-22","FR-25","Functional suitability","Must","δοκιμή","AT-AC-02","UT-AC-01","planned","completeness"
-"R-23","NFR-09","Interaction capability","Must","δοκιμή+επιθεώρηση","-","A11Y-01","planned","inclusivity"
-"R-23","FR-30","Interaction capability","Must","επιθεώρηση","-","A11Y-02","planned","user assistance"
-"R-24","NFR-13","Reliability","Should","δοκιμή","-","PT-AV-01","planned","availability"
-"R-24","NFR-14","Reliability","Must","δοκιμή","-","IT-RECOV-01","planned","recoverability"
-"R-25","NFR-17","Functional suitability","Must","δοκιμή","-","IT-EXAM-02","planned","correctness"
-"R-26","NFR-15","Flexibility","Must","δοκιμή+επίδειξη","-","INST-01","planned","installability"
-"R-26","NFR-16","Maintainability","Should","επιθεώρηση","-","UT-PARAM-01","planned","modifiability"
-"R-27","FR-27","Interaction capability","Must","δοκιμή","-","I18N-01","planned","inclusivity"
-"R-28","NFR-08","Flexibility","Must","δοκιμή","-","UX-MOB-01","planned","adaptability"
-"R-29","FR-33","Security","Must","δοκιμή","-","IT-SSO-04","planned","authenticity"
-"-","FR-01","Functional suitability","Must","δοκιμή","-","UT-BOOK-01","planned","correctness"
-"-","FR-02","Functional suitability","Must","δοκιμή","-","UT-HOURS-01","planned","correctness"
-"-","NFR-04","Interaction capability","Should","επίδειξη+δοκιμή","-","UX-01","planned","learnability"
-"-","NFR-15","Flexibility","Must","δοκιμή+επίδειξη","-","INST-01","planned","installability"
-"-","FR-29","Reliability","Must","δοκιμή","-","IT-EXAM-02","planned","fault tolerance"
-"-","FR-36","Security","Must","δοκιμή","-","SEC-RBAC-01","planned","integrity"
-"-","FR-30","Interaction capability","Must","επιθεώρηση","-","A11Y-02","planned","user assistance"
-"-","FR-33","Security","Must","δοκιμή","-","IT-SSO-04","planned","authenticity"
-"R-16","MAINT-CC","Maintainability","Must","Μέτρηση+Επιθεώρηση","-","MET-CC-01","failed","analysability"
-"R-26","MAINT-CC","Maintainability","Must","Μέτρηση+Επιθεώρηση","-","MET-CC-01","failed","modifiability"
-"R-11","FR-12","Security","Must","επιθεώρηση","-","W05-A01","failed","integrity"
-"R-02","FR-12","Functional suitability","Must","επιθεώρηση","-","W05-A02","failed","correctness"
-"R-10","FR-12","Functional suitability","Must","αυτοματοποιημένος έλεγχος","-","W05-A03","failed","completeness"
-"R-10","FR-12","Functional suitability","Must","επιθεώρηση","-","W05-A05;W05-A06","failed","completeness"
-"R-06","FR-07","Functional suitability","Must","επιθεώρηση","-","W05-A07;W05-A08","failed","correctness"
-"R-06","FR-09","Functional suitability","Must","επιθεώρηση","AT-DL-02","W05-A11","failed","completeness"
-"R-08","NFR-11","Security","Must","επιθεώρηση","-","W05-A04","failed","confidentiality"
-"R-16","MAINT-CC","Maintainability","Must","μέτρηση","-","W05-A14","failed","analysability"
-"R-12","NFR-06","Maintainability","Must","επιθεώρηση","-","W05-A12","failed","testability"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-01","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-02","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-04","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-05","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-33","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-49","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-50","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-51","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-52","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-53","passed","correctness"
-"-","FR-02","Functional suitability","Must","black-box pytest","-","TC-BB-54","passed","correctness"
-"R-03","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-41","passed","correctness"
-"R-03","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-42","passed","correctness"
-"R-03","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-43","passed","correctness"
-"R-03","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-44","passed","correctness"
-"R-03","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-45","failed","correctness"
-"R-03","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-46","passed","correctness"
-"R-03","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-47","passed","correctness"
-"R-03","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-48","passed","correctness"
-"R-14","FR-05","Functional suitability","Must","black-box pytest","-","TC-BB-06","passed","correctness"
-"R-14","FR-05","Functional suitability","Must","black-box pytest","-","TC-BB-07","passed","correctness"
-"R-14","FR-05","Functional suitability","Must","black-box pytest","-","TC-BB-08","passed","correctness"
-"R-14","FR-05","Functional suitability","Must","black-box pytest","-","TC-BB-34","passed","correctness"
-"R-06","FR-07","Functional suitability","Must","black-box pytest","-","TC-BB-09","passed","correctness"
-"R-06","FR-07","Functional suitability","Must","black-box pytest","-","TC-BB-10","passed","correctness"
-"R-06","FR-07","Functional suitability","Must","black-box pytest","-","TC-BB-11","passed","correctness"
-"R-06","FR-08","Functional suitability","Must","black-box pytest","-","TC-BB-12","passed","correctness"
-"R-06","FR-08","Functional suitability","Must","black-box pytest","-","TC-BB-13","passed","correctness"
-"R-06","FR-08","Functional suitability","Must","black-box pytest","-","TC-BB-37","passed","correctness"
-"R-06","FR-09","Functional suitability","Must","black-box pytest","-","TC-BB-38","failed","completeness"
-"R-06","FR-09","Functional suitability","Must","black-box pytest","-","TC-BB-39","failed","completeness"
-"R-06","FR-09","Functional suitability","Must","black-box pytest","-","TC-BB-40","failed","completeness"
-"R-05","FR-03","Functional suitability","Must","black-box pytest","-","TC-BB-23","passed","correctness"
-"R-05","FR-03","Functional suitability","Must","black-box pytest","-","TC-BB-36","passed","correctness"
-"R-05","FR-03","Functional suitability","Must","black-box pytest","-","TC-BB-58","failed","correctness"
-"R-05","FR-04","Functional suitability","Must","black-box pytest","-","TC-BB-21","passed","correctness"
-"R-05","FR-04","Functional suitability","Must","black-box pytest","-","TC-BB-55","passed","correctness"
-"R-05","FR-04","Functional suitability","Must","black-box pytest","-","TC-BB-56","passed","correctness"
-"R-05","FR-04","Functional suitability","Must","black-box pytest","-","TC-BB-57","passed","correctness"
-"R-14","FR-24","Functional suitability","Must","black-box pytest","-","TC-BB-59","failed","completeness"
-"R-14","FR-24","Functional suitability","Must","black-box pytest","-","TC-BB-60","passed","completeness"
-"R-14","FR-24","Functional suitability","Must","black-box pytest","-","TC-BB-61","passed","completeness"
-"R-22","FR-25","Functional suitability","Must","black-box pytest","-","TC-BB-62","passed","correctness"
-"R-22","FR-25","Functional suitability","Must","black-box pytest","-","TC-BB-63","passed","correctness"
-"R-22","FR-25","Functional suitability","Must","black-box pytest","-","TC-BB-64","passed","correctness"
-"R-01","FR-06","Functional suitability","Must","black-box pytest","-","TC-BB-26","passed","correctness"
-"R-01","FR-06","Functional suitability","Must","black-box pytest","-","TC-BB-91","passed","correctness"
-"R-01","FR-06","Functional suitability","Must","black-box pytest","-","TC-BB-92","passed","correctness"
-"R-01","FR-06","Functional suitability","Must","black-box pytest","-","TC-BB-93","passed","correctness"
-"R-04","FR-13","Functional suitability","Must","black-box pytest","-","TC-BB-15","failed","correctness"
-"R-04","FR-13","Functional suitability","Must","black-box pytest","-","TC-BB-16","passed","correctness"
-"R-04","FR-13","Functional suitability","Must","black-box pytest","-","TC-BB-30","passed","correctness"
-"R-04","FR-13","Functional suitability","Must","black-box pytest","-","TC-BB-69","passed","correctness"
-"R-04","FR-13","Functional suitability","Must","black-box pytest","-","TC-BB-71","passed","correctness"
-"R-04","FR-13","Functional suitability","Must","black-box pytest","-","TC-BB-73","passed","correctness"
-"R-04","FR-13","Functional suitability","Must","black-box pytest","-","TC-BB-75","passed","correctness"
-"R-04","FR-21","Functional suitability","Must","black-box pytest","-","TC-BB-14","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-17","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-18","failed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-19","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-31","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-65","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-66","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-67","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-68","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-70","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-72","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-74","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-76","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","black-box pytest","-","TC-BB-77","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","black-box pytest","-","TC-BB-78","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","black-box pytest","-","TC-BB-79","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","black-box pytest","-","TC-BB-80","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","black-box pytest","-","TC-BB-81","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","black-box pytest","-","TC-BB-86","failed","correctness"
-"R-04","FR-14","Functional suitability","Must","black-box pytest","-","TC-BB-87","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","black-box pytest","-","TC-BB-88","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","black-box pytest","-","TC-BB-89","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","black-box pytest","-","TC-BB-90","passed","correctness"
-"R-04","FR-15","Functional suitability","Must","black-box pytest","-","TC-BB-82","passed","correctness"
-"R-04","FR-15","Functional suitability","Must","black-box pytest","-","TC-BB-83","passed","correctness"
-"R-04","FR-15","Functional suitability","Must","black-box pytest","-","TC-BB-84","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","black-box pytest","-","TC-BB-85","passed","completeness"
-"R-11","FR-12","Functional suitability","Must","black-box pytest","-","TC-BB-94","failed","completeness"
-"R-29","FR-33","Security","Must","black-box pytest","-","TC-BB-95","passed","authenticity"
-"-","FR-01","Functional suitability","Must","black-box pytest","-","TC-BB-96","passed","correctness"
-"R-04","FR-13","Functional suitability","Must","black-box pytest","-","TC-BB-97","passed","correctness"
-"R-02","FR-10","Functional suitability","Must","black-box pytest","-","TC-BB-98","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-01","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-02","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-03","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-04","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-05","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-06","xfailed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-07","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-08","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-09","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-10","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-11","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-12","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-13","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-14","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-15","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-16","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-17","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-18","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-19","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-20","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-21","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-22","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-23","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-24","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-25","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-26","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-27","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-28","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-29","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-30","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-31","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-32","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-33","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-34","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-35","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-36","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-37","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-38","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-39","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-40","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-41","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-42","xfailed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-43","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-44","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-45","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-46","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-47","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-48","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-49","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-50","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-51","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-52","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-53","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-54","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-55","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-56","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-57","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-58","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-59","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-60","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-61","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-62","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-63","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-64","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-65","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-66","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-67","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-68","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-69","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-70","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-71","xfailed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-72","xfailed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-73","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-74","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-75","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-76","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-77","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-78","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-79","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-80","passed","correctness"
-"R-02","FR-11","Functional suitability","Must","white-box pytest","-","TC-WB-81","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-82","passed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-83","passed","correctness"
-"R-15","FR-37","Functional suitability","Must","white-box pytest","-","TC-WB-84","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-85","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-86","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-87","passed","correctness"
-"R-17","FR-22","Functional suitability","Must","white-box pytest","-","TC-WB-88","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-89","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-90","passed","correctness"
-"R-05","FR-38","Functional suitability","Must","white-box pytest","-","TC-WB-91","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-92","xfailed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-93","passed","correctness"
-"R-04","FR-14","Functional suitability","Must","white-box pytest","-","TC-WB-94","xfailed","correctness"
-"R-15","FR-17","Functional suitability","Must","white-box pytest","-","TC-WB-095","passed","correctness"
+risk_id,requirement_id,characteristic,priority,verification,acceptance_scenario,planned_test,status,subcharacteristic
+R-01,FR-06,Functional suitability,Must,δοκιμή,-,IT-CON-01,planned,correctness
+R-01,NFR-02,Reliability,Must,δοκιμή,-,IT-CON-02,planned,faultlessness
+R-02,FR-10,Functional suitability,Must,δοκιμή,AT-CI-01;AT-CI-02;AT-CI-03,IT-CI-01..03,planned,correctness
+R-02,FR-11,Functional suitability,Must,δοκιμή,AT-CI-04,IT-CI-04,planned,correctness
+R-03,FR-10,Functional suitability,Must,δοκιμή,AT-CI-02;AT-CI-03,UT-TIME-01,planned,correctness
+R-03,NFR-06,Maintainability,Must,δοκιμή+επιθεώρηση,-,UT-TIME-02,planned,testability
+R-04,FR-13,Functional suitability,Must,δοκιμή,AT-NS-02;AT-NS-06,IT-NS-02;IT-NS-06,planned,correctness
+R-04,FR-14,Functional suitability,Must,δοκιμή,AT-NS-01;AT-NS-02;AT-NS-03,IT-NS-01..03,planned,correctness
+R-04,FR-15,Functional suitability,Must,δοκιμή,AT-NS-01;AT-NS-04;AT-NS-05,IT-NS-04..05,planned,correctness
+R-04,FR-21,Functional suitability,Must,δοκιμή,AT-NS-06,IT-NS-06,planned,correctness
+R-04,FR-32,Interaction capability,Should,δοκιμή+επίδειξη,-,UX-02,planned,self-descriptiveness
+R-05,FR-03,Functional suitability,Must,δοκιμή,AT-DL-01;AT-DL-02,IT-DL-01,planned,correctness
+R-05,FR-04,Functional suitability,Must,δοκιμή,AT-DL-01,IT-DL-02,planned,correctness
+R-06,FR-07,Functional suitability,Must,δοκιμή,-,UT-CAP-01,planned,correctness
+R-06,FR-08,Functional suitability,Must,δοκιμή,-,UT-CAP-02,planned,correctness
+R-06,FR-09,Functional suitability,Must,δοκιμή,AT-DL-02,UT-GROUP-01;UT-GROUP-02,planned,completeness
+R-07,NFR-01,Performance efficiency,Must,δοκιμή,-,PT-01,planned,time behaviour
+R-07,NFR-12,Performance efficiency,Must,δοκιμή,-,PT-02,planned,resource utilization
+R-07,NFR-18,Reliability,Must,δοκιμή,-,PT-01,planned,faultlessness
+R-07,NFR-19,Security,Should,δοκιμή,-,SEC-RATE-01,planned,resistance
+R-08,NFR-03,Security,Must,δοκιμή+επιθεώρηση,-,SEC-01,planned,confidentiality
+R-09,FR-18,Security,Must,δοκιμή,-,IT-SSO-01,planned,authenticity
+R-09,FR-19,Reliability,Must,δοκιμή,-,IT-SSO-02,planned,fault tolerance
+R-09,NFR-05,Compatibility,Must,δοκιμή,-,IT-SSO-03,planned,interoperability
+R-10,FR-12,Functional suitability,Must,δοκιμή,AT-CI-05;AT-CI-06,IT-CI-05..06,planned,completeness
+R-10,FR-34,Interaction capability,Must,δοκιμή,AT-NS-06,IT-NS-06,planned,user error protection
+R-11,FR-16,Functional suitability,Must,δοκιμή,-,SEC-RBAC-01,planned,completeness
+R-11,FR-31,Security,Must,δοκιμή,-,SEC-ACC-01,planned,accountability
+R-11,FR-36,Security,Must,δοκιμή,-,SEC-RBAC-01,planned,integrity
+R-12,NFR-06,Maintainability,Must,δοκιμή+επιθεώρηση,-,UT-TIME-03,planned,testability
+R-13,FR-20,Functional suitability,Could,δοκιμή,-,IT-MAIL-01,planned,completeness
+R-14,FR-05,Functional suitability,Must,δοκιμή,AT-OP-01,UT-OPEN-01;UT-OPEN-02,planned,correctness
+R-14,FR-23,Functional suitability,Must,δοκιμή,AT-OP-01,UT-OPEN-02,planned,completeness
+R-15,FR-17,Functional suitability,Must,δοκιμή,-,IT-REPORT-01,planned,correctness
+R-15,FR-26,Security,Must,δοκιμή+επιθεώρηση,-,IT-RET-01,planned,confidentiality
+R-16,NFR-07,Maintainability,Must,μέτρηση,-,-,planned,analysability
+R-16,NFR-16,Maintainability,Should,επιθεώρηση,-,UT-PARAM-01,planned,modifiability
+R-17,FR-22,Functional suitability,Must,δοκιμή,AT-NS-07,IT-NS-07,planned,completeness
+R-18,FR-10,Functional suitability,Must,δοκιμή,AT-CI-07,IT-CI-07,planned,correctness
+R-18,FR-12,Functional suitability,Must,δοκιμή,-,IT-CI-05;IT-CI-06,planned,correctness
+R-19,FR-35,Security,Must,δοκιμή,AT-NS-02,IT-NS-08,planned,accountability
+R-19,FR-13,Functional suitability,Must,δοκιμή,AT-NS-06,IT-NS-06,planned,correctness
+R-20,FR-28,Compatibility,Must,δοκιμή,AT-OP-02,IT-EXAM-01,planned,interoperability
+R-20,NFR-17,Functional suitability,Must,δοκιμή,-,IT-EXAM-02,planned,correctness
+R-21,FR-24,Security,Must,δοκιμή+επιθεώρηση,AT-AC-01,SEC-AC-01,planned,confidentiality
+R-21,NFR-10,Security,Must,δοκιμή+επιθεώρηση,-,SEC-AC-02,planned,confidentiality
+R-21,NFR-11,Security,Must,δοκιμή,-,SEC-LOG-01,planned,confidentiality
+R-22,FR-25,Functional suitability,Must,δοκιμή,AT-AC-02,UT-AC-01,planned,completeness
+R-23,NFR-09,Interaction capability,Must,δοκιμή+επιθεώρηση,-,A11Y-01,planned,inclusivity
+R-23,FR-30,Interaction capability,Must,επιθεώρηση,-,A11Y-02,planned,user assistance
+R-24,NFR-13,Reliability,Should,δοκιμή,-,PT-AV-01,planned,availability
+R-24,NFR-14,Reliability,Must,δοκιμή,-,IT-RECOV-01,planned,recoverability
+R-25,NFR-17,Functional suitability,Must,δοκιμή,-,IT-EXAM-02,planned,correctness
+R-26,NFR-15,Flexibility,Must,δοκιμή+επίδειξη,-,INST-01,planned,installability
+R-26,NFR-16,Maintainability,Should,επιθεώρηση,-,UT-PARAM-01,planned,modifiability
+R-27,FR-27,Interaction capability,Must,δοκιμή,-,I18N-01,planned,inclusivity
+R-28,NFR-08,Flexibility,Must,δοκιμή,-,UX-MOB-01,planned,adaptability
+R-29,FR-33,Security,Must,δοκιμή,-,IT-SSO-04,planned,authenticity
+-,FR-01,Functional suitability,Must,δοκιμή,-,UT-BOOK-01,planned,correctness
+-,FR-02,Functional suitability,Must,δοκιμή,-,UT-HOURS-01,planned,correctness
+-,NFR-04,Interaction capability,Should,επίδειξη+δοκιμή,-,UX-01,planned,learnability
+-,NFR-15,Flexibility,Must,δοκιμή+επίδειξη,-,INST-01,planned,installability
+-,FR-29,Reliability,Must,δοκιμή,-,IT-EXAM-02,planned,fault tolerance
+-,FR-36,Security,Must,δοκιμή,-,SEC-RBAC-01,planned,integrity
+-,FR-30,Interaction capability,Must,επιθεώρηση,-,A11Y-02,planned,user assistance
+-,FR-33,Security,Must,δοκιμή,-,IT-SSO-04,planned,authenticity
+R-16,MAINT-CC,Maintainability,Must,Μέτρηση+Επιθεώρηση,-,MET-CC-01,failed,analysability
+R-26,MAINT-CC,Maintainability,Must,Μέτρηση+Επιθεώρηση,-,MET-CC-01,failed,modifiability
+R-11,FR-12,Security,Must,επιθεώρηση,-,W05-A01,failed,integrity
+R-02,FR-12,Functional suitability,Must,επιθεώρηση,-,W05-A02,failed,correctness
+R-10,FR-12,Functional suitability,Must,αυτοματοποιημένος έλεγχος,-,W05-A03,failed,completeness
+R-10,FR-12,Functional suitability,Must,επιθεώρηση,-,W05-A05;W05-A06,failed,completeness
+R-06,FR-07,Functional suitability,Must,επιθεώρηση,-,W05-A07;W05-A08,failed,correctness
+R-06,FR-09,Functional suitability,Must,επιθεώρηση,AT-DL-02,W05-A11,failed,completeness
+R-08,NFR-11,Security,Must,επιθεώρηση,-,W05-A04,failed,confidentiality
+R-16,MAINT-CC,Maintainability,Must,μέτρηση,-,W05-A14,failed,analysability
+R-12,NFR-06,Maintainability,Must,επιθεώρηση,-,W05-A12,failed,testability
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-01,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-02,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-04,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-05,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-33,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-49,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-50,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-51,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-52,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-53,passed,correctness
+-,FR-02,Functional suitability,Must,black-box pytest,-,TC-BB-54,passed,correctness
+R-03,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-41,passed,correctness
+R-03,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-42,passed,correctness
+R-03,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-43,passed,correctness
+R-03,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-44,passed,correctness
+R-03,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-45,failed,correctness
+R-03,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-46,passed,correctness
+R-03,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-47,passed,correctness
+R-03,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-48,passed,correctness
+R-14,FR-05,Functional suitability,Must,black-box pytest,-,TC-BB-06,passed,correctness
+R-14,FR-05,Functional suitability,Must,black-box pytest,-,TC-BB-07,passed,correctness
+R-14,FR-05,Functional suitability,Must,black-box pytest,-,TC-BB-08,passed,correctness
+R-14,FR-05,Functional suitability,Must,black-box pytest,-,TC-BB-34,passed,correctness
+R-06,FR-07,Functional suitability,Must,black-box pytest,-,TC-BB-09,passed,correctness
+R-06,FR-07,Functional suitability,Must,black-box pytest,-,TC-BB-10,passed,correctness
+R-06,FR-07,Functional suitability,Must,black-box pytest,-,TC-BB-11,passed,correctness
+R-06,FR-08,Functional suitability,Must,black-box pytest,-,TC-BB-12,passed,correctness
+R-06,FR-08,Functional suitability,Must,black-box pytest,-,TC-BB-13,passed,correctness
+R-06,FR-08,Functional suitability,Must,black-box pytest,-,TC-BB-37,passed,correctness
+R-06,FR-09,Functional suitability,Must,black-box pytest,-,TC-BB-38,failed,completeness
+R-06,FR-09,Functional suitability,Must,black-box pytest,-,TC-BB-39,failed,completeness
+R-06,FR-09,Functional suitability,Must,black-box pytest,-,TC-BB-40,failed,completeness
+R-05,FR-03,Functional suitability,Must,black-box pytest,-,TC-BB-23,passed,correctness
+R-05,FR-03,Functional suitability,Must,black-box pytest,-,TC-BB-36,passed,correctness
+R-05,FR-03,Functional suitability,Must,black-box pytest,-,TC-BB-58,failed,correctness
+R-05,FR-04,Functional suitability,Must,black-box pytest,-,TC-BB-21,passed,correctness
+R-05,FR-04,Functional suitability,Must,black-box pytest,-,TC-BB-55,passed,correctness
+R-05,FR-04,Functional suitability,Must,black-box pytest,-,TC-BB-56,passed,correctness
+R-05,FR-04,Functional suitability,Must,black-box pytest,-,TC-BB-57,passed,correctness
+R-14,FR-24,Functional suitability,Must,black-box pytest,-,TC-BB-59,failed,completeness
+R-14,FR-24,Functional suitability,Must,black-box pytest,-,TC-BB-60,passed,completeness
+R-14,FR-24,Functional suitability,Must,black-box pytest,-,TC-BB-61,passed,completeness
+R-22,FR-25,Functional suitability,Must,black-box pytest,-,TC-BB-62,passed,correctness
+R-22,FR-25,Functional suitability,Must,black-box pytest,-,TC-BB-63,passed,correctness
+R-22,FR-25,Functional suitability,Must,black-box pytest,-,TC-BB-64,passed,correctness
+R-01,FR-06,Functional suitability,Must,black-box pytest,-,TC-BB-26,passed,correctness
+R-01,FR-06,Functional suitability,Must,black-box pytest,-,TC-BB-91,passed,correctness
+R-01,FR-06,Functional suitability,Must,black-box pytest,-,TC-BB-92,passed,correctness
+R-01,FR-06,Functional suitability,Must,black-box pytest,-,TC-BB-93,passed,correctness
+R-04,FR-13,Functional suitability,Must,black-box pytest,-,TC-BB-15,failed,correctness
+R-04,FR-13,Functional suitability,Must,black-box pytest,-,TC-BB-16,passed,correctness
+R-04,FR-13,Functional suitability,Must,black-box pytest,-,TC-BB-30,passed,correctness
+R-04,FR-13,Functional suitability,Must,black-box pytest,-,TC-BB-69,passed,correctness
+R-04,FR-13,Functional suitability,Must,black-box pytest,-,TC-BB-71,passed,correctness
+R-04,FR-13,Functional suitability,Must,black-box pytest,-,TC-BB-73,passed,correctness
+R-04,FR-13,Functional suitability,Must,black-box pytest,-,TC-BB-75,passed,correctness
+R-04,FR-21,Functional suitability,Must,black-box pytest,-,TC-BB-14,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-17,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-18,failed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-19,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-31,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-65,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-66,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-67,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-68,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-70,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-72,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-74,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-76,passed,correctness
+R-02,FR-11,Functional suitability,Must,black-box pytest,-,TC-BB-77,passed,correctness
+R-02,FR-11,Functional suitability,Must,black-box pytest,-,TC-BB-78,passed,correctness
+R-02,FR-11,Functional suitability,Must,black-box pytest,-,TC-BB-79,passed,correctness
+R-04,FR-14,Functional suitability,Must,black-box pytest,-,TC-BB-80,passed,correctness
+R-04,FR-14,Functional suitability,Must,black-box pytest,-,TC-BB-81,passed,correctness
+R-04,FR-14,Functional suitability,Must,black-box pytest,-,TC-BB-86,failed,correctness
+R-04,FR-14,Functional suitability,Must,black-box pytest,-,TC-BB-87,passed,correctness
+R-04,FR-14,Functional suitability,Must,black-box pytest,-,TC-BB-88,passed,correctness
+R-04,FR-14,Functional suitability,Must,black-box pytest,-,TC-BB-89,passed,correctness
+R-04,FR-14,Functional suitability,Must,black-box pytest,-,TC-BB-90,passed,correctness
+R-04,FR-15,Functional suitability,Must,black-box pytest,-,TC-BB-82,passed,correctness
+R-04,FR-15,Functional suitability,Must,black-box pytest,-,TC-BB-83,passed,correctness
+R-04,FR-15,Functional suitability,Must,black-box pytest,-,TC-BB-84,passed,correctness
+R-17,FR-22,Functional suitability,Must,black-box pytest,-,TC-BB-85,passed,completeness
+R-11,FR-12,Functional suitability,Must,black-box pytest,-,TC-BB-94,failed,completeness
+R-29,FR-33,Security,Must,black-box pytest,-,TC-BB-95,passed,authenticity
+-,FR-01,Functional suitability,Must,black-box pytest,-,TC-BB-96,passed,correctness
+R-04,FR-13,Functional suitability,Must,black-box pytest,-,TC-BB-97,passed,correctness
+R-02,FR-10,Functional suitability,Must,black-box pytest,-,TC-BB-98,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-01,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-02,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-03,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-04,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-05,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-06,xfailed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-07,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-08,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-09,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-10,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-11,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-12,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-13,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-14,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-15,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-16,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-17,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-18,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-19,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-20,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-21,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-22,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-23,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-24,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-25,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-26,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-27,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-28,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-29,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-30,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-31,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-32,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-33,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-34,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-35,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-36,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-37,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-38,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-39,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-40,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-41,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-42,xfailed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-43,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-44,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-45,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-46,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-47,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-48,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-49,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-50,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-51,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-52,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-53,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-54,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-55,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-56,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-57,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-58,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-59,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-60,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-61,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-62,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-63,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-64,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-65,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-66,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-67,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-68,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-69,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-70,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-71,xfailed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-72,xfailed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-73,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-74,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-75,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-76,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-77,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-78,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-79,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-80,passed,correctness
+R-02,FR-11,Functional suitability,Must,white-box pytest,-,TC-WB-81,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-82,passed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-83,passed,correctness
+R-15,FR-37,Functional suitability,Must,white-box pytest,-,TC-WB-84,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-85,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-86,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-87,passed,correctness
+R-17,FR-22,Functional suitability,Must,white-box pytest,-,TC-WB-88,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-89,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-90,passed,correctness
+R-05,FR-38,Functional suitability,Must,white-box pytest,-,TC-WB-91,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-92,xfailed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-93,passed,correctness
+R-04,FR-14,Functional suitability,Must,white-box pytest,-,TC-WB-94,xfailed,correctness
+R-15,FR-17,Functional suitability,Must,white-box pytest,-,TC-WB-095,passed,correctness
+-,FR-39,Functional suitability,Must,Δοκιμή,-,IT-MAIL-CONFIRM-01,planned,completeness
+R-20,NFR-20,Functional suitability,Must,Δοκιμή / μέτρηση,-,IT-EXAM-VALID-01,planned,correctness
+R-08,NFR-21,Security,Must,Δοκιμή / μέτρηση,-,SEC-SSO-MIN-01,planned,confidentiality
+R-29,NFR-21,Security,Must,Δοκιμή / μέτρηση,-,SEC-SSO-MIN-01,planned,confidentiality
+R-22,NFR-22,Functional suitability,Must,Δοκιμή / μέτρηση,-,IT-AC-FRESH-01,planned,correctness
+R-08,NFR-23,Security,Must,Δοκιμή / μέτρηση,-,SEC-LOG-ACCESS-01,planned,confidentiality
+R-21,NFR-23,Security,Must,Δοκιμή / μέτρηση,-,SEC-LOG-ACCESS-01,planned,confidentiality
+R-08,NFR-24,Security,Must,Δοκιμή / μέτρηση,-,SEC-LOG-RET-01,planned,confidentiality
+R-21,NFR-24,Security,Must,Δοκιμή / μέτρηση,-,SEC-LOG-RET-01,planned,confidentiality
+R-07,NFR-25,Performance efficiency,Must,Δοκιμή / μέτρηση,-,PT-CAP-01,planned,capacity
