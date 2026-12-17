@@ -206,3 +206,59 @@ def test_join_accepts_different_students(fixed_now):
     assert waitlist.entries(
         room_code, start.date()
     ) == [first, second]
+
+
+@pytest.mark.parametrize("existing", [0, 1, 2, 3])
+def test_join_waiting_limit(fixed_now, fake_sender, existing):
+    """TC-WL-06: KR17 - Maximum three waiting entries."""
+
+    slots = [
+        ("1002", "\u0392-1", fixed_now + timedelta(hours=2)),
+        ("1002", "\u0392-1", fixed_now + timedelta(hours=3)),
+        ("1003", "\u0392-2", fixed_now + timedelta(hours=4)),
+        ("1003", "\u0392-2", fixed_now + timedelta(hours=5)),
+    ]
+
+    for owner, room_code, start in slots:
+        booking.create_booking(
+            owner, room_code, start, now=fixed_now
+        )
+
+    previous = []
+
+    for _, room_code, start in slots[:existing]:
+        entry = waitlist.join(
+            "1001", room_code, start, now=fixed_now
+        )
+        previous.append(entry)
+
+    _, room_code, start = slots[existing]
+
+    messages_before = len(fake_sender.messages)
+
+    if existing == 3:
+        with pytest.raises(booking.BookingError):
+            waitlist.join(
+                "1001", room_code, start, now=fixed_now
+            )
+    else:
+        entry = waitlist.join(
+            "1001", room_code, start, now=fixed_now
+        )
+        assert entry.status == "waiting"
+        previous.append(entry)
+
+    all_entries = (
+        waitlist.entries("\u0392-1", start.date())
+        + waitlist.entries("\u0392-2", start.date())
+    )
+
+    waiting = [
+        entry for entry in all_entries
+        if entry.student_id == "1001"
+        and entry.status == "waiting"
+    ]
+
+    assert waiting == previous
+    assert len(fake_sender.messages) == messages_before
+    assert store.bookings_for_student("1001") == []
