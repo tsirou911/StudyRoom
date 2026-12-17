@@ -29,6 +29,11 @@ addopts = "-q"
 branch = true
 source = ["studyroom"]
 
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+precision = 2
+
 [tool.ruff]
 line-length = 130
 
