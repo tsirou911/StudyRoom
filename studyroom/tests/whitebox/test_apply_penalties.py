@@ -20,7 +20,7 @@ def add_missed(make_booking, now, count=3):
 def assert_blocked(now, cancelled_count):
     student = store.get_student("1001")
 
-    assert student.blocked_until == now + timedelta(days=7)
+    assert student.blocked_until == now + timedelta(days=14)
     assert len(notify.SENT) == 1
     assert notify.SENT[0]["To"] == student.email
 
@@ -118,7 +118,7 @@ def test_booking_at_block_end(
     )
 
     booking = make_booking(
-        wb_now + timedelta(days=7)
+        wb_now + timedelta(days=14)
     )
 
     assert penalties.apply_penalties("1001", wb_now) is True
@@ -170,7 +170,7 @@ def test_booking_before_block_end(wb_now, make_booking):
     add_missed(make_booking, wb_now)
 
     booking = make_booking(
-        wb_now + timedelta(days=7) - timedelta(seconds=1)
+        wb_now + timedelta(days=14) - timedelta(seconds=1)
     )
 
     assert penalties.apply_penalties("1001", wb_now) is True
@@ -183,7 +183,7 @@ def test_booking_after_block_end(wb_now, make_booking):
     add_missed(make_booking, wb_now)
 
     booking = make_booking(
-        wb_now + timedelta(days=7, seconds=1)
+        wb_now + timedelta(days=14, seconds=1)
     )
 
     assert penalties.apply_penalties("1001", wb_now) is True
@@ -212,7 +212,7 @@ def test_mixed_future_bookings(wb_now, make_booking):
     add_missed(make_booking, wb_now, 5)
 
     inside = make_booking(wb_now + timedelta(days=1))
-    outside = make_booking(wb_now + timedelta(days=8))
+    outside = make_booking(wb_now + timedelta(days=15))
 
     cancelled = make_booking(
         wb_now + timedelta(days=2),
