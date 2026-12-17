@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from itertools import count
 
-from . import booking, dependencies, store
+from . import booking, dependencies, notify, store
 
 
 _entry_ids = count(1)
@@ -205,6 +205,15 @@ def process(room_code, day, now=None):
         )
 
         if error:
+            entry.status = "expired"
+
+            student = store.get_student(entry.student_id)
+
+            if student is not None:
+                notify.send_waitlist_rejection(
+                    student, entry, error
+                )
+
             continue
 
         new_booking = booking.create_booking(
@@ -214,6 +223,7 @@ def process(room_code, day, now=None):
             hours=entry.hours,
             members=entry.members,
             now=now,
+            from_waitlist=True,
         )
 
         entry.booking_id = new_booking.id

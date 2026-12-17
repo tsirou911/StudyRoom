@@ -81,16 +81,46 @@ def validate_booking(student_id, room_code, start, hours, members, now=None, *, 
     return None
 
 
-def create_booking(student_id, room_code, start, hours=1, members=None, now=None) -> Booking:
+def create_booking(
+    student_id,
+    room_code,
+    start,
+    hours=1,
+    members=None,
+    now=None,
+    *,
+    from_waitlist=False,
+) -> Booking:
     members = members or []
     now = now or dependencies.clock.now()
-    error = validate_booking(student_id, room_code, start, hours, members, now)
+
+    error = validate_booking(
+        student_id, room_code, start, hours, members, now
+    )
+
     if error:
         raise BookingError(error)
-    booking = Booking(student_id, room_code, start, hours, list(members), created_at=now)
+
+    booking = Booking(
+        student_id,
+        room_code,
+        start,
+        hours,
+        list(members),
+        created_at=now,
+    )
+
     store.add_booking(booking)
+
     student = store.get_student(student_id)
-    notify.send_confirmation(student, booking)
+
+    if from_waitlist:
+        notify.send_confirmation(
+            student, booking, from_waitlist=True
+        )
+    else:
+        notify.send_confirmation(student, booking)
+
     return booking
 
 

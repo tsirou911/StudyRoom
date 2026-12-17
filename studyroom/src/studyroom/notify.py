@@ -27,16 +27,40 @@ def _send(to, subject, body):
     sender.send(msg)
 
 
-def send_confirmation(student, booking):
+def send_confirmation(student, booking, *, from_waitlist=False):
     if student.lang == "en":
         subject = "StudyRoom: booking confirmed"
         body = f"Room {booking.room_code}, {booking.start:%d/%m %H:%M}, {booking.hours} h."
+
+        if from_waitlist:
+            body += "\nBooking created automatically from the waitlist."
+
     else:
         subject = "StudyRoom: επιβεβαίωση κράτησης"
         body = f"Αίθουσα {booking.room_code}, {booking.start:%d/%m %H:%M}, {booking.hours} ώρες."
+
+        if from_waitlist:
+            body += "\nΗ κράτηση δημιουργήθηκε αυτόματα από τη λίστα αναμονής."
+
     _send(student.email, subject, body)
 
+def send_waitlist_rejection(student, entry, reason):
+    if student.lang == "en":
+        subject = "StudyRoom: waitlist entry expired"
+        body = (
+            f"Room {entry.room_code}, "
+            f"{entry.start:%d/%m %H:%M}.\n"
+            f"Reason: {reason}"
+        )
+    else:
+        subject = "StudyRoom: λήξη εγγραφής αναμονής"
+        body = (
+            f"Αίθουσα {entry.room_code}, "
+            f"{entry.start:%d/%m %H:%M}.\n"
+            f"Αιτία: {reason}"
+        )
 
+    _send(student.email, subject, body)
 def send_block_notice(student, cancelled):
     if student.lang == "en":
         subject = "StudyRoom: account blocked"
