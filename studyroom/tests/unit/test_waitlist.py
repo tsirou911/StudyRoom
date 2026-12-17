@@ -970,3 +970,245 @@ def test_promotion_preserves_members(fixed_now):
 
     assert promoted.members == ["1003", "1004"]
     assert promoted.members == entry.members
+
+
+def add_three_missed_bookings(student_id, fixed_now):
+    from studyroom.models import Booking, NO_SHOW
+
+    for days in [3, 2, 1]:
+        start = fixed_now - timedelta(days=days)
+
+        missed = Booking(
+            student_id,
+            "\u0392-1",
+            start,
+            1,
+            [],
+            created_at=start - timedelta(hours=2),
+        )
+
+        missed.status = NO_SHOW
+        store.add_booking(missed)
+
+
+
+def test_block_cancels_all_waiting_entries(fixed_now):
+    """TC-WL-31: KR20 - Cancel blocked student's entries."""
+
+    from studyroom import penalties
+
+    start = fixed_now + timedelta(hours=2)
+
+    booking.create_booking(
+        "1002", "\u0392-1", start, now=fixed_now
+    )
+
+    booking.create_booking(
+        "1003", "\u0392-2", start, now=fixed_now
+    )
+
+    first = waitlist.join(
+        "1001", "\u0392-1", start, now=fixed_now
+    )
+
+    second = waitlist.join(
+        "1001", "\u0392-2", start, now=fixed_now
+    )
+
+    add_three_missed_bookings("1001", fixed_now)
+
+    assert penalties.apply_penalties(
+        "1001", fixed_now
+    ) is True
+
+    assert first.status == "cancelled"
+    assert second.status == "cancelled"
+
+    assert first.booking_id is None
+    assert second.booking_id is None
+
+    assert first in waitlist.entries(
+        "\u0392-1", start.date()
+    )
+
+    assert second in waitlist.entries(
+        "\u0392-2", start.date()
+    )
+
+
+
+
+def test_block_preserves_other_students(
+    waiting_entry, fixed_now
+):
+    """TC-WL-32: KR20 - Preserve other students."""
+
+    from studyroom import penalties
+
+    other = waitlist.join(
+        "1003",
+        waiting_entry.room_code,
+        waiting_entry.start,
+        now=fixed_now,
+    )
+
+    add_three_missed_bookings("1001", fixed_now)
+
+    assert penalties.apply_penalties(
+        "1001", fixed_now
+    ) is True
+
+    assert waiting_entry.status == "cancelled"
+    assert other.status == "waiting"
+    assert other.booking_id is None
+
+
+
+@pytest.mark.parametrize(
+    "status", ["left", "expired", "booked", "cancelled"]
+)
+def test_block_preserves_inactive_entries(
+    waiting_entry, fixed_now, status
+):
+    """TC-WL-33: KR20 - Preserve terminal statuses."""
+
+    from studyroom import penalties
+
+    waiting_entry.status = status
+
+    add_three_missed_bookings("1001", fixed_now)
+
+    assert penalties.apply_penalties(
+        "1001", fixed_now
+    ) is True
+
+    assert waiting_entry.status == status
+
+
+
+def test_block_promotes_waiting_student(
+    waiting_entry, fixed_now, fake_sender
+):
+    """TC-WL-34: KR19 - Promotion after auto-cancel."""
+
+    from studyroom import penalties
+    from studyroom.models import AUTO_CANCELLED
+
+    original = store.bookings_for_student("1002")[0]
+
+    add_three_missed_bookings("1002", fixed_now)
+
+    before = len(fake_sender.messages)
+
+    assert penalties.apply_penalties(
+        "1002", fixed_now
+    ) is True
+
+    assert original.status == AUTO_CANCELLED
+
+    assert waiting_entry.status == "booked"
+    assert waiting_entry.booking_id is not None
+
+    promoted = store.get_booking(
+        waiting_entry.booking_id
+    )
+
+    assert promoted.student_id == "1001"
+    assert promoted.room_code == original.room_code
+    assert promoted.start == original.start
+    assert promoted.hours == original.hours
+    assert promoted.is_live()
+
+    messages = fake_sender.messages[before:]
+
+    assert len(messages) == 2
+
+    recipients = [
+        str(message["To"])
+        for message in messages
+    ]
+
+    assert store.get_student("1001").email in recipients
+    assert store.get_student("1002").email in recipients
+
+
+
+def test_no_block_preserves_waiting_entry(
+    waiting_entry, fixed_now, fake_sender
+):
+    """TC-WL-35: KR20 - No block, no cancellation."""
+
+    from studyroom import penalties
+
+    before = len(fake_sender.messages)
+
+    assert penalties.apply_penalties(
+        "1001", fixed_now
+    ) is False
+
+    assert waiting_entry.status == "waiting"
+    assert waiting_entry.booking_id is None
+
+    assert len(fake_sender.messages) == before
+
+
+
+def test_block_cancels_own_queue_before_promotion(
+    fixed_now
+):
+    """TC-WL-36: KR19/KR20 - Blocked student excluded."""
+
+    from studyroom import penalties
+    from studyroom.models import AUTO_CANCELLED
+
+    start = fixed_now + timedelta(hours=2)
+
+    original = booking.create_booking(
+        "1001", "\u0392-1", start, now=fixed_now
+    )
+
+    booking.create_booking(
+        "1002",
+        "\u0392-2",
+        start + timedelta(hours=1),
+        now=fixed_now,
+    )
+
+    own_entry = waitlist.join(
+        "1001",
+        "\u0392-2",
+        start + timedelta(hours=1),
+        now=fixed_now,
+    )
+
+    other_entry = waitlist.join(
+        "1003",
+        "\u0392-1",
+        start,
+        now=fixed_now,
+    )
+
+    add_three_missed_bookings("1001", fixed_now)
+
+    assert penalties.apply_penalties(
+        "1001", fixed_now
+    ) is True
+
+    assert original.status == AUTO_CANCELLED
+
+    assert own_entry.status == "cancelled"
+    assert own_entry.booking_id is None
+
+    assert other_entry.status == "booked"
+    assert other_entry.booking_id is not None
+
+    promoted = store.get_booking(
+        other_entry.booking_id
+    )
+
+    assert promoted.student_id == "1003"
+
+    assert not any(
+        b.is_live()
+        for b in store.bookings_for_student("1001")
+    )
