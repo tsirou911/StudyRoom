@@ -2,6 +2,24 @@ from datetime import datetime, timedelta
 
 import pytest
 
+
+def pytest_addoption(parser):
+    parser.addoption("--req", action="store", default=None, help="Run only tests linked to requirement IDs (comma-separated)")
+
+
+def pytest_collection_modifyitems(config, items):
+    selected = config.getoption("--req")
+    if not selected:
+        return
+    requested = {part.strip() for part in selected.split(",") if part.strip()}
+    keep, deselect = [], []
+    for item in items:
+        marker = item.get_closest_marker("req")
+        linked = {str(value) for value in marker.args} if marker else set()
+        (keep if linked & requested else deselect).append(item)
+    items[:] = keep
+    config.hook.pytest_deselected(items=deselect)
+
 from studyroom import dependencies, notify, rules, seed, store, waitlist
 
 
