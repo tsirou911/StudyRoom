@@ -5,6 +5,7 @@ import pytest
 from studyroom import booking, waitlist, store
 
 
+
 def test_join_rejects_free_room(fixed_now):
     """TC-WL-01: 17 — λεύθερη αίθουσα."""
 
@@ -497,3 +498,117 @@ def test_leave_releases_waiting_limit(fixed_now):
     ]
 
     assert len(waiting) == 3
+
+@pytest.mark.parametrize(
+    "seconds_remaining, allowed",
+    [(1801, True), (1800, False), (1799, False)],
+)
+def test_join_expiry_boundary(
+    fixed_now, seconds_remaining, allowed
+):
+    """TC-WL-16: KR20 - Join cutoff boundary."""
+
+    room_code = "\u0392-1"
+    start = fixed_now + timedelta(hours=2)
+
+    booking.create_booking(
+        "1002", room_code, start, now=fixed_now
+    )
+
+    now = start - timedelta(seconds=seconds_remaining)
+
+    if allowed:
+        entry = waitlist.join(
+            "1001", room_code, start, now=now
+        )
+        assert entry.status == "waiting"
+    else:
+        with pytest.raises(booking.BookingError):
+            waitlist.join(
+                "1001", room_code, start, now=now
+            )
+
+        assert waitlist.entries(
+            room_code, start.date()
+        ) == []
+
+@pytest.mark.parametrize(
+    "seconds_remaining, expected_status",
+    [
+        (1801, "waiting"),
+        (1800, "expired"),
+        (1799, "expired"),
+    ],
+)
+def test_expire_boundary(
+    waiting_entry,
+    fake_sender,
+    seconds_remaining,
+    expected_status,
+):
+    """TC-WL-17: KR20 - Expiration boundary."""
+
+    now = waiting_entry.start - timedelta(
+        seconds=seconds_remaining
+    )
+
+    before = len(fake_sender.messages)
+
+    result = waitlist.expire(now=now)
+
+    assert waiting_entry.status == expected_status
+
+    if expected_status == "expired":
+        assert result == [waiting_entry]
+    else:
+        assert result == []
+
+    assert waiting_entry.booking_id is None
+    assert len(fake_sender.messages) == before
+    assert store.bookings_for_student("1001") == []
+
+    assert waitlist.entries(
+        waiting_entry.room_code,
+        waiting_entry.start.date(),
+    ) == [waiting_entry]
+
+
+def test_expire_is_idempotent(waiting_entry, fake_sender):
+    """TC-WL-18: KR20 - Expire only once."""
+
+    now = waiting_entry.start - timedelta(minutes=30)
+    before = len(fake_sender.messages)
+
+    assert waitlist.expire(now=now) == [waiting_entry]
+    assert waitlist.expire(now=now) == []
+
+    assert waiting_entry.status == "expired"
+    assert len(fake_sender.messages) == before
+
+
+@pytest.mark.parametrize(
+    "status", ["left", "cancelled", "booked", "expired"]
+)
+def test_expire_ignores_inactive_entries(
+    waiting_entry, status
+):
+    """TC-WL-19: KR20 - Ignore inactive entries."""
+
+    waiting_entry.status = status
+
+    assert waitlist.expire(
+        now=waiting_entry.start
+    ) == []
+
+    assert waiting_entry.status == status
+
+
+def test_expire_uses_injected_clock(
+    waiting_entry, fake_clock
+):
+    """TC-WL-20: KR20/AA1 - Injected clock."""
+
+    fake_clock.advance(minutes=90)
+
+    assert waitlist.expire() == [waiting_entry]
+    assert waiting_entry.status == "expired"
