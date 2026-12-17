@@ -231,3 +231,18 @@ def process(room_code, day, now=None):
         promoted.append(entry)
 
     return promoted
+
+def cancel_for_student(student_id):
+    """Cancel all active waiting entries of a blocked student."""
+
+    cancelled = []
+
+    for entry in _ENTRIES:
+        if (
+            entry.student_id == student_id
+            and entry.status == "waiting"
+        ):
+            entry.status = "cancelled"
+            cancelled.append(entry)
+
+    return cancelled
