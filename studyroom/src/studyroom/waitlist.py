@@ -96,6 +96,11 @@ def join(
             "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf \u03cc\u03c1\u03b9\u03bf 3 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd \u03b1\u03bd\u03b1\u03bc\u03bf\u03bd\u03ae\u03c2."
         )
 
+    if start - now <= timedelta(minutes=30):
+        raise booking.BookingError(
+            "Waiting entry cutoff has passed."
+        )
+
     entry = WaitlistEntry(
         student_id=student_id,
         room_code=room_code,
@@ -145,3 +150,20 @@ def leave(entry_id, student_id, now=None):
     raise booking.BookingError(
         "Waiting entry not found."
     )
+
+
+def expire(now=None):
+    if now is None:
+        now = dependencies.clock.now()
+
+    expired = []
+
+    for entry in _ENTRIES:
+        if (
+            entry.status == "waiting"
+            and entry.start - now <= timedelta(minutes=30)
+        ):
+            entry.status = "expired"
+            expired.append(entry)
+
+    return expired
