@@ -1212,3 +1212,145 @@ def test_block_cancels_own_queue_before_promotion(
         b.is_live()
         for b in store.bookings_for_student("1001")
     )
+
+
+
+@pytest.mark.parametrize(
+    "seconds_before, expected_status",
+    [
+        (1801, "waiting"),
+        (1800, "expired"),
+        (1799, "expired"),
+    ],
+)
+def test_sweep_expires_waitlist_entries(
+    waiting_entry,
+    fake_sender,
+    seconds_before,
+    expected_status,
+):
+    """TC-WL-37: KR20 - Sweep expiration boundaries."""
+
+    sweep_time = waiting_entry.start - timedelta(
+        seconds=seconds_before
+    )
+
+    before_messages = len(fake_sender.messages)
+    before_bookings = len(store.all_bookings())
+
+    booking.sweep_no_shows(now=sweep_time)
+
+    assert waiting_entry.status == expected_status
+    assert waiting_entry.booking_id is None
+
+    assert len(fake_sender.messages) == before_messages
+    assert len(store.all_bookings()) == before_bookings
+
+
+
+def test_sweep_waitlist_expiration_is_idempotent(
+    waiting_entry, fake_sender
+):
+    """TC-WL-38: KR20 - Repeated sweep is harmless."""
+
+    sweep_time = waiting_entry.start - timedelta(
+        minutes=30
+    )
+
+    before = len(fake_sender.messages)
+
+    booking.sweep_no_shows(now=sweep_time)
+
+    assert waiting_entry.status == "expired"
+
+    booking.sweep_no_shows(
+        now=sweep_time + timedelta(minutes=1)
+    )
+
+    assert waiting_entry.status == "expired"
+    assert waiting_entry.booking_id is None
+
+    assert len(fake_sender.messages) == before
+
+    assert waitlist.entries(
+        waiting_entry.room_code,
+        waiting_entry.start.date(),
+    ) == [waiting_entry]
+
+
+
+def test_sweep_waitlist_uses_injected_clock(
+    waiting_entry, fake_clock, fake_sender
+):
+    """TC-WL-39: AA1/KR20 - Sweep uses injected clock."""
+
+    before = len(fake_sender.messages)
+
+    fake_clock.advance(minutes=89)
+
+    booking.sweep_no_shows()
+
+    assert waiting_entry.status == "waiting"
+
+    fake_clock.advance(minutes=1)
+
+    booking.sweep_no_shows()
+
+    assert waiting_entry.status == "expired"
+    assert waiting_entry.booking_id is None
+
+    assert len(fake_sender.messages) == before
+
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "waiting",
+        "left",
+        "expired",
+        "booked",
+        "cancelled",
+    ],
+)
+def test_reset_clears_all_waitlist_statuses(
+    waiting_entry, status
+):
+    """TC-WL-40: Reset removes every entry status."""
+
+    waiting_entry.status = status
+
+    room_code = waiting_entry.room_code
+    day = waiting_entry.start.date()
+
+    assert waiting_entry in waitlist.entries(
+        room_code, day
+    )
+
+    waitlist.reset()
+
+    assert waitlist.entries(room_code, day) == []
+
+    waitlist.reset()
+
+    assert waitlist.entries(room_code, day) == []
+
+
+
+def test_waitlist_reset_preserves_bookings_and_emails(
+    waiting_entry, fake_sender
+):
+    """TC-WL-41: Reset affects only waitlist state."""
+
+    before_bookings = list(store.all_bookings())
+    before_messages = list(fake_sender.messages)
+
+    waitlist.reset()
+
+    assert waitlist.entries(
+        waiting_entry.room_code,
+        waiting_entry.start.date(),
+    ) == []
+
+    assert list(store.all_bookings()) == before_bookings
+    assert fake_sender.messages == before_messages
