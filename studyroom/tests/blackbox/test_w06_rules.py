@@ -165,6 +165,7 @@ def test_negative_authorization_TC_BB_30(now):
         pytest.param(8, 0, 1, True, id="TC-BB-08"),
     ],
 )
+@pytest.mark.req("AL2", "FR-05", "ΚΡ4")
 def test_kr04_next_week_opening(hour, minute, second, ok):
     request_time = datetime(
         2026, 11, 2, hour, minute, second
@@ -195,6 +196,8 @@ def test_kr04_next_week_opening(hour, minute, second, ok):
         pytest.param(20, 0, 1, True, id="TC-BB-110"),
     ],
 )
+@pytest.mark.smoke
+@pytest.mark.req("AL2", "FR-05", "ΚΡ4")
 def test_kr04_sunday_opening_boundary(hour, minute, second, ok):
     request_time = datetime(2026, 11, 8, hour, minute, second)
     start = datetime(2026, 11, 16, 12, 0)
@@ -849,6 +852,7 @@ def prepare_missed_bookings(count):
         pytest.param(3, True, id="TC-BB-81"),
     ],
 )
+@pytest.mark.req("AL1", "FR-14", "ΚΡ11")
 def test_kr11_block_threshold(count, blocked):
     prepare_missed_bookings(count)
 
@@ -874,6 +878,8 @@ def test_kr11_block_threshold(count, blocked):
         pytest.param(1, True, id="TC-BB-84"),
     ],
 )
+@pytest.mark.smoke
+@pytest.mark.req("AL1", "FR-14", "FR-15", "ΚΡ11")
 def test_kr11_block_expiry(offset, ok):
     prepare_missed_bookings(3)
 
@@ -899,6 +905,7 @@ def test_kr11_block_expiry(offset, ok):
 
 # ΚΡ11 — Αυτόματη ακύρωση λόγω αποκλεισμού
 
+@pytest.mark.req("AL1", "FR-14", "FR-22", "ΚΡ11")
 def test_kr11_auto_cancellation_TC_BB_85():
     future = create_booking(
         "1001",
@@ -978,6 +985,7 @@ def test_kr11_rolling_window(offset, blocked):
 
 # ΚΡ8 / ΚΡ11 — Εκπρόθεσμες ακυρώσεις
 
+@pytest.mark.req("AL1", "FR-14", "ΚΡ11")
 def test_late_cancellations_count_TC_BB_89():
     for day in (2, 3, 4):
         start = datetime(2026, 11, day, 12)

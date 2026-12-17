@@ -1,5 +1,9 @@
 from datetime import timedelta
 
+import pytest
+
+pytestmark = pytest.mark.req("AL1", "FR-14", "FR-15", "FR-22", "ΚΡ11")
+
 from studyroom import notify, penalties, store
 from studyroom.models import (
     ACTIVE,
