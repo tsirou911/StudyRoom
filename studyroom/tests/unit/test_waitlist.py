@@ -612,3 +612,171 @@ def test_expire_uses_injected_clock(
 
     assert waitlist.expire() == [waiting_entry]
     assert waiting_entry.status == "expired"
+
+
+def test_cancel_promotes_waiting_entry(
+    waiting_entry, fixed_now, fake_sender
+):
+    """TC-WL-21: KR19 - Automatic booking."""
+
+    original = store.bookings_for_student("1002")[0]
+    before = len(fake_sender.messages)
+
+    booking.cancel_booking(
+        original.id, "1002", now=fixed_now
+    )
+
+    assert waiting_entry.status == "booked"
+    assert waiting_entry.booking_id is not None
+
+    promoted = store.get_booking(waiting_entry.booking_id)
+
+    assert promoted.student_id == "1001"
+    assert promoted.room_code == waiting_entry.room_code
+    assert promoted.start == waiting_entry.start
+    assert promoted.hours == waiting_entry.hours
+    assert promoted.created_at == fixed_now
+    assert promoted.is_live()
+
+    assert len(fake_sender.messages) == before + 1
+
+
+def test_cancel_promotes_fifo(waiting_entry, fixed_now):
+    """TC-WL-22: KR18/KR19 - FIFO promotion."""
+
+    second = waitlist.join(
+        "1003",
+        waiting_entry.room_code,
+        waiting_entry.start,
+        now=fixed_now + timedelta(minutes=1),
+    )
+
+    original = store.bookings_for_student("1002")[0]
+
+    booking.cancel_booking(
+        original.id,
+        "1002",
+        now=fixed_now + timedelta(minutes=2),
+    )
+
+    assert waiting_entry.status == "booked"
+    assert second.status == "waiting"
+    assert second.booking_id is None
+
+    assert len(store.bookings_for_student("1001")) == 1
+    assert store.bookings_for_student("1003") == []
+
+
+def test_cancel_partial_interval(fixed_now):
+    """TC-WL-23: KR19 - Entire interval must be free."""
+
+    room_code = "\u0392-1"
+    start = fixed_now + timedelta(hours=2)
+
+    first = booking.create_booking(
+        "1002", room_code, start, now=fixed_now
+    )
+
+    second = booking.create_booking(
+        "1003",
+        room_code,
+        start + timedelta(hours=1),
+        now=fixed_now,
+    )
+
+    entry = waitlist.join(
+        "1001",
+        room_code,
+        start,
+        hours=2,
+        now=fixed_now,
+    )
+
+    booking.cancel_booking(
+        first.id, "1002", now=fixed_now
+    )
+
+    assert entry.status == "waiting"
+    assert entry.booking_id is None
+
+    booking.cancel_booking(
+        second.id, "1003", now=fixed_now
+    )
+
+    assert entry.status == "booked"
+
+    promoted = store.get_booking(entry.booking_id)
+
+    assert promoted.hours == 2
+    assert promoted.start == start
+
+
+def test_cancel_promotes_multiple_entries(fixed_now):
+    """TC-WL-24: KR19 - Multiple available slots."""
+
+    room_code = "\u0392-1"
+    start = fixed_now + timedelta(hours=2)
+
+    original = booking.create_booking(
+        "1002",
+        room_code,
+        start,
+        hours=2,
+        now=fixed_now,
+    )
+
+    first = waitlist.join(
+        "1001", room_code, start, now=fixed_now
+    )
+
+    second = waitlist.join(
+        "1003",
+        room_code,
+        start + timedelta(hours=1),
+        now=fixed_now,
+    )
+
+    booking.cancel_booking(
+        original.id, "1002", now=fixed_now
+    )
+
+    assert first.status == "booked"
+    assert second.status == "booked"
+    assert first.booking_id != second.booking_id
+
+def test_cancel_other_room(waiting_entry, fixed_now):
+    """TC-WL-25: KR19 - Other room is unaffected."""
+
+    other = booking.create_booking(
+        "1003",
+        "\u0392-2",
+        waiting_entry.start,
+        now=fixed_now,
+    )
+
+    booking.cancel_booking(
+        other.id, "1003", now=fixed_now
+    )
+
+    assert waiting_entry.status == "waiting"
+    assert waiting_entry.booking_id is None
+
+
+def test_cancel_at_expiry_cutoff(
+    waiting_entry, fake_sender
+):
+    """TC-WL-26: KR19/KR20 - Expired entry."""
+
+    original = store.bookings_for_student("1002")[0]
+
+    now = waiting_entry.start - timedelta(minutes=30)
+    before = len(fake_sender.messages)
+
+    booking.cancel_booking(
+        original.id, "1002", now=now
+    )
+
+    assert waiting_entry.status == "expired"
+    assert waiting_entry.booking_id is None
+    assert store.bookings_for_student("1001") == []
+    assert len(fake_sender.messages) == before
