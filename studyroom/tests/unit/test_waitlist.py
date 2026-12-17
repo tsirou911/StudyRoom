@@ -1,4 +1,4 @@
-﻿from datetime import timedelta
+from datetime import timedelta
 
 import pytest
 
@@ -11,20 +11,20 @@ def test_join_rejects_free_room(fixed_now):
     start = fixed_now + timedelta(hours=2)
 
     assert store.bookings_for_room(
-        "-1", start.date()
+        "\u0392-1", start.date()
     ) == []
 
     with pytest.raises(booking.BookingError):
         waitlist.join(
             student_id="1001",
-            room_code="-1",
+            room_code="\u0392-1",
             start=start,
             hours=1,
             now=fixed_now,
         )
 
     assert store.bookings_for_room(
-        "-1", start.date()
+        "\u0392-1", start.date()
     ) == []
 
 
@@ -35,7 +35,7 @@ def test_join_occupied_room(fixed_now, fake_sender):
 
     original = booking.create_booking(
         student_id="1002",
-        room_code="-1",
+        room_code="\u0392-1",
         start=start,
         hours=1,
         now=fixed_now,
@@ -45,7 +45,7 @@ def test_join_occupied_room(fixed_now, fake_sender):
 
     entry = waitlist.join(
         student_id="1001",
-        room_code="-1",
+        room_code="\u0392-1",
         start=start,
         hours=1,
         members=[],
@@ -54,7 +54,7 @@ def test_join_occupied_room(fixed_now, fake_sender):
 
     assert entry.id
     assert entry.student_id == "1001"
-    assert entry.room_code == "-1"
+    assert entry.room_code == "\u0392-1"
     assert entry.start == start
     assert entry.hours == 1
     assert entry.members == []
@@ -63,11 +63,11 @@ def test_join_occupied_room(fixed_now, fake_sender):
     assert entry.booking_id is None
 
     assert waitlist.entries(
-        "-1", start.date()
+        "\u0392-1", start.date()
     ) == [entry]
 
     assert store.bookings_for_room(
-        "-1", start.date()
+        "\u0392-1", start.date()
     ) == [original]
 
     assert len(fake_sender.messages) == messages_before
