@@ -368,3 +368,132 @@ def test_entries_fifo_same_timestamp(fixed_now):
     assert waitlist.entries(
         room_code, start.date()
     ) == [first, second, third]
+
+
+@pytest.fixture
+def waiting_entry(fixed_now):
+    room_code = "\u0392-1"
+    start = fixed_now + timedelta(hours=2)
+
+    booking.create_booking(
+        "1002", room_code, start, now=fixed_now
+    )
+
+    return waitlist.join(
+        "1001", room_code, start, now=fixed_now
+    )
+
+
+def test_leave_owner(waiting_entry, fixed_now, fake_sender):
+    """TC-WL-10: KR20 - Owner leaves."""
+
+    before = len(fake_sender.messages)
+
+    result = waitlist.leave(
+        waiting_entry.id, "1001", now=fixed_now
+    )
+
+    assert result is waiting_entry
+    assert result.status == "left"
+    assert result.booking_id is None
+
+    assert waitlist.entries(
+        result.room_code, result.start.date()
+    ) == [result]
+
+    assert len(fake_sender.messages) == before
+    assert store.bookings_for_student("1001") == []
+
+
+def test_leave_wrong_student(waiting_entry, fixed_now):
+    """TC-WL-11: KR20 - Reject non-owner."""
+
+    with pytest.raises(booking.BookingError):
+        waitlist.leave(
+            waiting_entry.id, "1003", now=fixed_now
+        )
+
+    assert waiting_entry.status == "waiting"
+
+
+def test_leave_unknown_entry(fixed_now):
+    """TC-WL-12: KR20 - Unknown entry."""
+
+    with pytest.raises(booking.BookingError):
+        waitlist.leave(
+            "WL-UNKNOWN", "1001", now=fixed_now
+        )
+
+
+def test_leave_twice(waiting_entry, fixed_now):
+    """TC-WL-13: KR20 - Cannot leave twice."""
+
+    waitlist.leave(
+        waiting_entry.id, "1001", now=fixed_now
+    )
+
+    with pytest.raises(booking.BookingError):
+        waitlist.leave(
+            waiting_entry.id, "1001", now=fixed_now
+        )
+
+    assert waiting_entry.status == "left"
+
+
+def test_join_after_leave(waiting_entry, fixed_now):
+    """TC-WL-14: KR17/KR20 - Rejoin after leaving."""
+
+    waitlist.leave(
+        waiting_entry.id, "1001", now=fixed_now
+    )
+
+    new_entry = waitlist.join(
+        "1001",
+        waiting_entry.room_code,
+        waiting_entry.start,
+        now=fixed_now,
+    )
+
+    assert new_entry.id != waiting_entry.id
+    assert waiting_entry.status == "left"
+    assert new_entry.status == "waiting"
+
+
+def test_leave_releases_waiting_limit(fixed_now):
+    """TC-WL-15: KR17/KR20 - Release waiting quota."""
+
+    room_code = "\u0392-1"
+    entries = []
+
+    for i, owner in enumerate(["1002", "1002", "1003", "1003"]):
+        start = fixed_now + timedelta(hours=2 + i)
+        booking.create_booking(
+            owner, room_code, start, now=fixed_now
+        )
+
+        if i < 3:
+            entries.append(waitlist.join(
+                "1001", room_code, start, now=fixed_now
+            ))
+
+    waitlist.leave(
+        entries[0].id, "1001", now=fixed_now
+    )
+
+    new_entry = waitlist.join(
+        "1001", room_code,
+        fixed_now + timedelta(hours=5),
+        now=fixed_now,
+    )
+
+    assert new_entry.status == "waiting"
+    assert entries[0].status == "left"
+
+    waiting = [
+        e for e in waitlist.entries(
+            room_code, fixed_now.date()
+        )
+        if e.status == "waiting"
+    ]
+
+    assert len(waiting) == 3
