@@ -780,3 +780,193 @@ def test_cancel_at_expiry_cutoff(
     assert waiting_entry.booking_id is None
     assert store.bookings_for_student("1001") == []
     assert len(fake_sender.messages) == before
+
+
+@pytest.mark.parametrize(
+    "lang, expected",
+    [
+        ("el", "\u03bb\u03af\u03c3\u03c4\u03b1 \u03b1\u03bd\u03b1\u03bc\u03bf\u03bd\u03ae\u03c2"),
+        ("en", "waitlist"),
+    ],
+)
+def test_promotion_confirmation_language(
+    waiting_entry, fixed_now, fake_sender,
+    lang, expected,
+):
+    """TC-WL-27: KR19 - Waitlist confirmation."""
+
+    student = store.get_student("1001")
+    student.lang = lang
+
+    original = store.bookings_for_student("1002")[0]
+    before = len(fake_sender.messages)
+
+    booking.cancel_booking(
+        original.id, "1002", now=fixed_now
+    )
+
+    assert waiting_entry.status == "booked"
+    assert len(fake_sender.messages) == before + 1
+
+    message = fake_sender.messages[-1]
+
+    assert str(message["To"]) == student.email
+
+    text = (
+        str(message["Subject"])
+        + " "
+        + message.get_content()
+    ).casefold()
+
+    assert expected.casefold() in text
+
+
+@pytest.mark.parametrize(
+    "case", ["blocked", "daily_limit", "overlap"]
+)
+def test_promotion_revalidates_eligibility(
+    waiting_entry, fixed_now, fake_sender, case
+):
+    """TC-WL-28: KR19 - Revalidation failure."""
+
+    student = store.get_student("1001")
+    student.lang = "el"
+
+    original = store.bookings_for_student("1002")[0]
+
+    if case == "blocked":
+        student.blocked_until = (
+            fixed_now + timedelta(days=7)
+        )
+
+    elif case == "daily_limit":
+        booking.create_booking(
+            "1001",
+            "\u0392-2",
+            fixed_now + timedelta(hours=4),
+            hours=2,
+            now=fixed_now,
+        )
+
+    elif case == "overlap":
+        booking.create_booking(
+            "1001",
+            "\u0392-2",
+            waiting_entry.start,
+            now=fixed_now,
+        )
+
+    reason = booking.validate_booking(
+        waiting_entry.student_id,
+        waiting_entry.room_code,
+        waiting_entry.start,
+        waiting_entry.hours,
+        waiting_entry.members,
+        now=fixed_now,
+        allow_occupied=True,
+    )
+
+    assert reason
+
+    before_messages = len(fake_sender.messages)
+    before_bookings = len(
+        store.bookings_for_student("1001")
+    )
+
+    booking.cancel_booking(
+        original.id, "1002", now=fixed_now
+    )
+
+    assert waiting_entry.status == "expired"
+    assert waiting_entry.booking_id is None
+
+    assert len(
+        store.bookings_for_student("1001")
+    ) == before_bookings
+
+    assert len(fake_sender.messages) == before_messages + 1
+
+    message = fake_sender.messages[-1]
+
+    assert str(message["To"]) == student.email
+    assert reason in message.get_content()
+
+
+def test_promotion_skips_ineligible_student(
+    waiting_entry, fixed_now, fake_sender
+):
+    """TC-WL-29: KR19 - Continue after rejection."""
+
+    second = waitlist.join(
+        "1003",
+        waiting_entry.room_code,
+        waiting_entry.start,
+        now=fixed_now,
+    )
+
+    first_student = store.get_student("1001")
+    second_student = store.get_student("1003")
+
+    first_student.blocked_until = (
+        fixed_now + timedelta(days=7)
+    )
+
+    original = store.bookings_for_student("1002")[0]
+    before = len(fake_sender.messages)
+
+    booking.cancel_booking(
+        original.id, "1002", now=fixed_now
+    )
+
+    assert waiting_entry.status == "expired"
+    assert waiting_entry.booking_id is None
+
+    assert second.status == "booked"
+    assert second.booking_id is not None
+
+    assert store.bookings_for_student("1001") == []
+
+    promoted = store.get_booking(second.booking_id)
+
+    assert promoted.student_id == "1003"
+
+    messages = fake_sender.messages[before:]
+
+    assert len(messages) == 2
+
+    assert [
+        str(message["To"]) for message in messages
+    ] == [
+        first_student.email,
+        second_student.email,
+    ]
+
+
+def test_promotion_preserves_members(fixed_now):
+    """TC-WL-30: KR19 - Preserve requested members."""
+
+    room_code = "\u0392-1"
+    start = fixed_now + timedelta(hours=2)
+
+    original = booking.create_booking(
+        "1002", room_code, start, now=fixed_now
+    )
+
+    entry = waitlist.join(
+        "1001",
+        room_code,
+        start,
+        members=["1003", "1004"],
+        now=fixed_now,
+    )
+
+    booking.cancel_booking(
+        original.id, "1002", now=fixed_now
+    )
+
+    assert entry.status == "booked"
+
+    promoted = store.get_booking(entry.booking_id)
+
+    assert promoted.members == ["1003", "1004"]
+    assert promoted.members == entry.members
