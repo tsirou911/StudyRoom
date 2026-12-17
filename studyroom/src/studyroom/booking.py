@@ -1,4 +1,4 @@
-﻿"""Κρατήσεις: έλεγχος, δημιουργία, ακύρωση, check-in, χαμένες κρατήσεις."""
+"""Κρατήσεις: έλεγχος, δημιουργία, ακύρωση, check-in, χαμένες κρατήσεις."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ class BookingError(Exception):
     pass
 
 
-def validate_booking(student_id, room_code, start, hours, members, now=None):
+def validate_booking(student_id, room_code, start, hours, members, now=None, *, allow_occupied=False):
     """Ελέγχει αν επιτρέπεται η κράτηση. Επιστρέφει None ή το μήνυμα σφάλματος."""
     if now is None:
         now = dependencies.clock.now()
@@ -73,7 +73,7 @@ def validate_booking(student_id, room_code, start, hours, members, now=None):
     if used + hours > limit:
         return f"Ξεπερνά το ημερήσιο όριο των {limit} ωρών"
     for b in store.bookings_for_room(room_code, start.date()):
-        if b.is_live() and b.overlaps(start, start + timedelta(hours=hours)):
+        if not allow_occupied and b.is_live() and b.overlaps(start, start + timedelta(hours=hours)):
             return "Η αίθουσα είναι ήδη κρατημένη"
     for b in store.bookings_for_student(student_id):
         if b.is_live() and b.overlaps(start, start + timedelta(hours=hours)):

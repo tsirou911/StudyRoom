@@ -58,6 +58,19 @@ def join(
             "Δημιουργήστε κανονική κράτηση."
         )
 
+    error = booking.validate_booking(
+        student_id,
+        room_code,
+        start,
+        hours,
+        members,
+        now=now,
+        allow_occupied=True,
+    )
+
+    if error:
+        raise booking.BookingError(error)
+
     entry = WaitlistEntry(
         student_id=student_id,
         room_code=room_code,
