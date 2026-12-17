@@ -71,3 +71,82 @@ def test_join_occupied_room(fixed_now, fake_sender):
     ) == [original]
 
     assert len(fake_sender.messages) == messages_before
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "blocked",
+        "daily_limit",
+        "overlap",
+        "capacity",
+        "unknown_student",
+    ],
+)
+def test_join_rejects_ineligible_student(
+    fixed_now, fake_sender, case
+):
+    """TC-WL-03: KR17 - Other booking rules."""
+
+    room_code = "\u0392-1"
+    other_room = "\u0392-2"
+    start = fixed_now + timedelta(hours=4)
+
+    original = booking.create_booking(
+        "1002",
+        room_code,
+        start,
+        now=fixed_now,
+    )
+
+    student_id = "1001"
+    members = []
+
+    if case == "blocked":
+        store.get_student(student_id).blocked_until = (
+            fixed_now + timedelta(days=7)
+        )
+
+    elif case == "daily_limit":
+        booking.create_booking(
+            student_id,
+            other_room,
+            fixed_now + timedelta(hours=1),
+            hours=2,
+            now=fixed_now,
+        )
+
+    elif case == "overlap":
+        booking.create_booking(
+            student_id,
+            other_room,
+            start,
+            now=fixed_now,
+        )
+
+    elif case == "capacity":
+        members = ["1002", "1003", "1004", "9001"]
+
+    elif case == "unknown_student":
+        student_id = "999999"
+
+    messages_before = len(fake_sender.messages)
+
+    with pytest.raises(booking.BookingError):
+        waitlist.join(
+            student_id,
+            room_code,
+            start,
+            members=members,
+            now=fixed_now,
+        )
+
+    assert waitlist.entries(
+        room_code, start.date()
+    ) == []
+
+    assert store.bookings_for_room(
+        room_code, start.date()
+    ) == [original]
+
+    assert len(fake_sender.messages) == messages_before
