@@ -1,8 +1,8 @@
-﻿from datetime import datetime, timedelta
+from datetime import datetime, timedelta
 
 import pytest
 
-from studyroom import dependencies, notify, rules, seed, store
+from studyroom import dependencies, notify, rules, seed, store, waitlist
 
 
 class FakeClock:
@@ -47,12 +47,14 @@ def now(fixed_now):
 @pytest.fixture(autouse=True)
 def fresh_store():
     store.reset()
+    waitlist.reset()
     seed.load()
 
-    yield
-
-    store.reset()
-
+    try:
+        yield
+    finally:
+        waitlist.reset()
+        store.reset()
 
 @pytest.fixture
 def fake_clock(fixed_now):
