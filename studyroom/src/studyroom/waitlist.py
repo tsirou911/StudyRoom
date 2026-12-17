@@ -84,6 +84,18 @@ def join(
             "\u03a5\u03c0\u03ac\u03c1\u03c7\u03b5\u03b9 \u03ae\u03b4\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae \u03c3\u03b5 \u03b1\u03bd\u03b1\u03bc\u03bf\u03bd\u03ae."
         )
 
+    waiting_count = sum(
+        1
+        for entry in _ENTRIES
+        if entry.student_id == student_id
+        and entry.status == "waiting"
+    )
+
+    if waiting_count >= 3:
+        raise booking.BookingError(
+            "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf \u03cc\u03c1\u03b9\u03bf 3 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd \u03b1\u03bd\u03b1\u03bc\u03bf\u03bd\u03ae\u03c2."
+        )
+
     entry = WaitlistEntry(
         student_id=student_id,
         room_code=room_code,
