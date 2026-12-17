@@ -1,0 +1,14 @@
+Module,Statements,CoveredStatements,StatementPct,Branches,CoveredBranches,BranchPct
+src\studyroom\__init__.py,4,4,100.0,0,0,N/A
+src\studyroom\admin.py,95,57,60.0,60,35,58.33
+src\studyroom\auth.py,5,5,100.0,0,0,N/A
+src\studyroom\booking.py,122,118,96.72,76,72,94.74
+src\studyroom\dependencies.py,31,26,83.87,4,2,50.0
+src\studyroom\models.py,48,48,100.0,0,0,N/A
+src\studyroom\notify.py,56,53,94.64,18,16,88.89
+src\studyroom\penalties.py,38,38,100.0,20,19,95.0
+src\studyroom\reports.py,58,47,81.03,36,30,83.33
+src\studyroom\rules.py,37,37,100.0,8,8,100.0
+src\studyroom\seed.py,10,10,100.0,4,4,100.0
+src\studyroom\store.py,27,27,100.0,2,2,100.0
+src\studyroom\waitlist.py,89,87,97.75,42,38,90.48

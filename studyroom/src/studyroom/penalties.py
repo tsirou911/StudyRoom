@@ -18,26 +18,54 @@ def count_missed(student_id, now) -> int:
                 count += 1
     return count
 
-
 def apply_penalties(student_id, now) -> bool:
-    """Αποκλείει τον φοιτητή αν συμπλήρωσε 3 χαμένες. Επιστρέφει αν αποκλείστηκε."""
+    """Block a student after reaching the missed booking limit."""
+
     student = store.get_student(student_id)
+
     if student is None:
         return False
+
     if student.blocked_until and student.blocked_until > now:
         return False
+
     if count_missed(student_id, now) < rules.MISSED_LIMIT:
         return False
-    student.blocked_until = now + timedelta(days=rules.BLOCK_DAYS)
+
+    student.blocked_until = now + timedelta(
+        days=rules.BLOCK_DAYS
+    )
+
+    from . import waitlist
+
+    waitlist.cancel_for_student(student_id)
+
     cancelled = []
+
     for b in store.bookings_for_student(student_id):
-        if b.status == ACTIVE and now <= b.start < student.blocked_until:
+        if (
+            b.status == ACTIVE
+            and now <= b.start < student.blocked_until
+        ):
             b.status = AUTO_CANCELLED
             b.cancelled_at = now
             cancelled.append(b)
-    notify.send_block_notice(student, cancelled)
-    return True
 
+    notify.send_block_notice(student, cancelled)
+
+    affected_queues = list(dict.fromkeys(
+        (b.room_code, b.start.date())
+        for b in cancelled
+    ))
+
+    for room_code, day in affected_queues:
+        waitlist.process(
+            room_code,
+            day,
+            now=now,
+        )
+
+    return True
 
 def unblock(student_id) -> None:
     student = store.get_student(student_id)

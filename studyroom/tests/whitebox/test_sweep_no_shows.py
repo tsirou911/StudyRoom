@@ -15,19 +15,26 @@ def test_empty_store(wb_now):
     assert booking.sweep_no_shows(now=wb_now) == []
 
 
-def test_default_now(wb_now, monkeypatch):
+def test_default_now(wb_now, make_booking):
     """TC-WB-27: Ελεγχόμενο ρολόι για now=None."""
+    from studyroom import dependencies
 
-    class FixedDateTime(datetime):
-        @classmethod
-        def now(cls, tz=None):
+    class FixedClock:
+        def now(self):
             return wb_now
 
-    monkeypatch.setattr(
-        booking, "datetime", FixedDateTime
-    )
+    original = dependencies.clock
+    dependencies.clock = FixedClock()
 
-    assert booking.sweep_no_shows() == []
+    try:
+        b = make_booking(
+            wb_now - timedelta(minutes=20)
+        )
+
+        assert booking.sweep_no_shows() == [b]
+        assert b.status == NO_SHOW
+    finally:
+        dependencies.clock = original
 
 
 def test_checked_in_booking(wb_now, make_booking):

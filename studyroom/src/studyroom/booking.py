@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta
-
+from . import dependencies
 from . import notify, rules, store
 from .models import (
     ACTIVE,
@@ -20,10 +20,10 @@ class BookingError(Exception):
     pass
 
 
-def validate_booking(student_id, room_code, start, hours, members, now=None):
+def validate_booking(student_id, room_code, start, hours, members, now=None, *, allow_occupied=False):
     """Ελέγχει αν επιτρέπεται η κράτηση. Επιστρέφει None ή το μήνυμα σφάλματος."""
     if now is None:
-        now = datetime.now()
+        now = dependencies.clock.now()
     student = store.get_student(student_id)
     room = store.get_room(room_code)
     if student is None:
@@ -73,7 +73,7 @@ def validate_booking(student_id, room_code, start, hours, members, now=None):
     if used + hours > limit:
         return f"Ξεπερνά το ημερήσιο όριο των {limit} ωρών"
     for b in store.bookings_for_room(room_code, start.date()):
-        if b.is_live() and b.overlaps(start, start + timedelta(hours=hours)):
+        if not allow_occupied and b.is_live() and b.overlaps(start, start + timedelta(hours=hours)):
             return "Η αίθουσα είναι ήδη κρατημένη"
     for b in store.bookings_for_student(student_id):
         if b.is_live() and b.overlaps(start, start + timedelta(hours=hours)):
@@ -81,22 +81,52 @@ def validate_booking(student_id, room_code, start, hours, members, now=None):
     return None
 
 
-def create_booking(student_id, room_code, start, hours=1, members=None, now=None) -> Booking:
+def create_booking(
+    student_id,
+    room_code,
+    start,
+    hours=1,
+    members=None,
+    now=None,
+    *,
+    from_waitlist=False,
+) -> Booking:
     members = members or []
-    now = now or datetime.now()
-    error = validate_booking(student_id, room_code, start, hours, members, now)
+    now = now or dependencies.clock.now()
+
+    error = validate_booking(
+        student_id, room_code, start, hours, members, now
+    )
+
     if error:
         raise BookingError(error)
-    booking = Booking(student_id, room_code, start, hours, list(members), created_at=now)
+
+    booking = Booking(
+        student_id,
+        room_code,
+        start,
+        hours,
+        list(members),
+        created_at=now,
+    )
+
     store.add_booking(booking)
+
     student = store.get_student(student_id)
-    notify.send_confirmation(student, booking)
+
+    if from_waitlist:
+        notify.send_confirmation(
+            student, booking, from_waitlist=True
+        )
+    else:
+        notify.send_confirmation(student, booking)
+
     return booking
 
 
 def cancel_booking(booking_id, student_id, now=None) -> Booking:
     """Ακύρωση από τον φοιτητή (Π4, Δ2)."""
-    now = now or datetime.now()
+    now = now or dependencies.clock.now()
     booking = store.get_booking(booking_id)
     if booking is None or booking.student_id != student_id:
         raise BookingError("Δεν βρέθηκε η κράτηση")
@@ -108,12 +138,21 @@ def cancel_booking(booking_id, student_id, now=None) -> Booking:
     else:
         booking.status = LATE_CANCEL
         apply_penalties(student_id, now)
+
+    from . import waitlist
+
+    waitlist.process(
+        booking.room_code,
+        booking.start.date(),
+        now=now,
+    )
+
     return booking
 
 
 def check_in(booking_id, person_id, now=None, by_staff=False) -> Booking:
     """Check-in με QR από μέλος της ομάδας (Δ4) ή από υπάλληλο (Π6)."""
-    now = now or datetime.now()
+    now = now or dependencies.clock.now()
     booking = store.get_booking(booking_id)
     if booking is None:
         raise BookingError("Δεν βρέθηκε η κράτηση")
@@ -133,7 +172,9 @@ def check_in(booking_id, person_id, now=None, by_staff=False) -> Booking:
 
 def sweep_no_shows(now=None) -> list[Booking]:
     """Τρέχει κάθε λεπτό: σημειώνει ως χαμένες όσες δεν έκαναν check-in (Σ5)."""
-    now = now or datetime.now()
+    from . import waitlist
+
+    now = now or dependencies.clock.now()
     missed = []
     for booking in store.all_bookings():
         if booking.status == ACTIVE and now > booking.start + timedelta(minutes=rules.CHECKIN_GRACE_MINUTES):
@@ -141,10 +182,13 @@ def sweep_no_shows(now=None) -> list[Booking]:
             missed.append(booking)
     for student_id in {b.student_id for b in missed}:
         apply_penalties(student_id, now)
+
+    waitlist.expire(now=now)
+
     return missed
 
 
 def my_bookings(student_id, now=None) -> list[Booking]:
-    now = now or datetime.now()
+    now = now or dependencies.clock.now()
     upcoming = [b for b in store.bookings_for_student(student_id) if b.end > now and b.is_live()]
     return sorted(upcoming, key=lambda b: b.start)
