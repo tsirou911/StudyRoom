@@ -124,3 +124,24 @@ def reset():
 
     _ENTRIES.clear()
     _entry_ids = count(1)
+
+
+def leave(entry_id, student_id, now=None):
+    for entry in _ENTRIES:
+        if entry.id == entry_id:
+            if entry.student_id != student_id:
+                raise booking.BookingError(
+                    "Not the owner of the waiting entry."
+                )
+
+            if entry.status != "waiting":
+                raise booking.BookingError(
+                    "Entry is not waiting."
+                )
+
+            entry.status = "left"
+            return entry
+
+    raise booking.BookingError(
+        "Waiting entry not found."
+    )
