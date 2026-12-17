@@ -150,3 +150,59 @@ def test_join_rejects_ineligible_student(
     ) == [original]
 
     assert len(fake_sender.messages) == messages_before
+
+
+def test_join_rejects_duplicate_entry(fixed_now, fake_sender):
+    """TC-WL-04: KR17 - Duplicate waiting entry."""
+
+    room_code = "\u0392-1"
+    start = fixed_now + timedelta(hours=2)
+
+    booking.create_booking(
+        "1002", room_code, start, now=fixed_now
+    )
+
+    first = waitlist.join(
+        "1001", room_code, start, now=fixed_now
+    )
+
+    messages_before = len(fake_sender.messages)
+
+    with pytest.raises(booking.BookingError):
+        waitlist.join(
+            "1001", room_code, start, now=fixed_now
+        )
+
+    assert waitlist.entries(
+        room_code, start.date()
+    ) == [first]
+
+    assert first.status == "waiting"
+    assert len(fake_sender.messages) == messages_before
+
+
+def test_join_accepts_different_students(fixed_now):
+    """TC-WL-05: KR17 - Different waiting students."""
+
+    room_code = "\u0392-1"
+    start = fixed_now + timedelta(hours=2)
+
+    booking.create_booking(
+        "1002", room_code, start, now=fixed_now
+    )
+
+    first = waitlist.join(
+        "1001", room_code, start, now=fixed_now
+    )
+
+    second = waitlist.join(
+        "1003", room_code, start, now=fixed_now
+    )
+
+    assert first.id != second.id
+    assert first.status == "waiting"
+    assert second.status == "waiting"
+
+    assert waitlist.entries(
+        room_code, start.date()
+    ) == [first, second]
