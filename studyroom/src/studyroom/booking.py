@@ -172,6 +172,8 @@ def check_in(booking_id, person_id, now=None, by_staff=False) -> Booking:
 
 def sweep_no_shows(now=None) -> list[Booking]:
     """Τρέχει κάθε λεπτό: σημειώνει ως χαμένες όσες δεν έκαναν check-in (Σ5)."""
+    from . import waitlist
+   
     now = now or dependencies.clock.now()
     missed = []
     for booking in store.all_bookings():
@@ -180,6 +182,9 @@ def sweep_no_shows(now=None) -> list[Booking]:
             missed.append(booking)
     for student_id in {b.student_id for b in missed}:
         apply_penalties(student_id, now)
+      
+    waitlist.expire(now=now)
+
     return missed
 
 
