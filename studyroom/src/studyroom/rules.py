@@ -22,7 +22,7 @@ MAX_BOOKING_HOURS = 2
 CHECKIN_GRACE_MINUTES = 15
 MISSED_LIMIT = 3
 MISSED_WINDOW_DAYS = 30
-BLOCK_DAYS = 7
+BLOCK_DAYS = 14
 
 # Αίθουσα προσβασιμότητας (Υ3)
 ACCESSIBLE_ROOM = "Α-ΙΣ"
@@ -63,7 +63,10 @@ def booking_window(now: datetime) -> tuple[date, date]:
     Από τη Δευτέρα 08:00 ανοίγει και η επόμενη εβδομάδα (Δευτέρα–Σάββατο).
     """
     monday = week_monday(now.date())
-    opening = datetime.combine(monday, datetime.min.time()).replace(hour=8)
+    # Sunday's opening belongs to the next weekly cycle (the week starting tomorrow).
+    if now.weekday() == 6 and now.time() >= datetime.min.time().replace(hour=20):
+        monday += timedelta(days=7)
+    opening = datetime.combine(monday - timedelta(days=1), datetime.min.time()).replace(hour=20)
     if now >= opening:
         last = monday + timedelta(days=12)
     else:
