@@ -64,7 +64,7 @@ def booking_window(now: datetime) -> tuple[date, date]:
     """
     monday = week_monday(now.date())
     # Sunday's opening belongs to the next weekly cycle (the week starting tomorrow).
-    if now.weekday() == 6 and now.time() >= datetime.min.time().replace(hour=20):
+    if now.weekday() == 6 and now.hour >= 20:
         monday += timedelta(days=7)
     opening = datetime.combine(monday - timedelta(days=1), datetime.min.time()).replace(hour=20)
     if now >= opening:
