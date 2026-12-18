@@ -13,7 +13,6 @@ KNOWN_FAILURES = {
     "TC-BB-45": "INC-05",
     "TC-BB-58": "INC-06",
     "TC-BB-59": "INC-07",
-    "TC-BB-86": "INC-08",
     "TC-BB-94": "INC-09",
 }
 
