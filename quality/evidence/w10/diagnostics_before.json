@@ -1,0 +1,12 @@
+{
+  "booking": {
+    "before_open": "Οι κρατήσεις για αυτή την ημέρα δεν έχουν ανοίξει",
+    "at_open": "accepted",
+    "serial_second": "Η αίθουσα είναι ήδη κρατημένη"
+  },
+  "missed": {
+    "all": 3,
+    "without_import": 2,
+    "without_late_cancel": 2
+  }
+}

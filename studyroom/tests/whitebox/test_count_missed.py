@@ -1,5 +1,3 @@
-import pytest
-
 from datetime import timedelta
 
 from studyroom.models import (
@@ -55,7 +53,6 @@ def test_exact_30_days(wb_now, make_booking):
 
     assert count_missed("1001", wb_now) == 1
 
-@pytest.mark.xfail(strict=True, reason="INC-08")
 def test_older_than_30_days(wb_now, make_booking):
     """TC-WB-06: 30 ημέρες και 1 δευτερόλεπτο."""
     make_booking(
@@ -111,7 +108,6 @@ def test_mixed_statuses(wb_now, make_booking):
 
     assert count_missed("1001", wb_now) == 2
 
-@pytest.mark.xfail(strict=True, reason="INC-08")
 def test_exact_31_days(wb_now, make_booking):
     """TC-WB-92: Ακριβώς 31 ημέρες."""
     make_booking(
@@ -131,7 +127,6 @@ def test_older_than_31_days(wb_now, make_booking):
 
     assert count_missed("1001", wb_now) == 0
 
-@pytest.mark.xfail(strict=True, reason="INC-08")
 def test_younger_than_31_days(wb_now, make_booking):
     """TC-WB-94: 31 ημέρες μείον 1 δευτερόλεπτο."""
     make_booking(

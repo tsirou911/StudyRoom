@@ -7,10 +7,13 @@
 from __future__ import annotations
 
 from datetime import date
+from threading import RLock
 
 from .models import Booking, Room, Student
 
 _DB: dict = {"rooms": {}, "students": {}, "bookings": {}}
+# Protect the check and insertion together in this in-memory store.
+booking_lock = RLock()
 
 
 def reset() -> None:

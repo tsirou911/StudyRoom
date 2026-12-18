@@ -1,0 +1,89 @@
+{
+  "incident_01": {
+    "requests": 43,
+    "responses": {
+      "201": 41,
+      "409": 2
+    },
+    "overlaps": [
+      {
+        "room": "Β-1",
+        "requests": [
+          {
+            "correlation": "0f649cfc",
+            "student": "1001",
+            "start": "2026-11-23T10:00:00",
+            "hours": 2,
+            "validation": {
+              "time": "2026-11-15 20:00:00,301",
+              "result": "ok"
+            },
+            "write": {
+              "time": "2026-11-15 20:00:00,442",
+              "id": "b-4ee0"
+            }
+          },
+          {
+            "correlation": "2fffb566",
+            "student": "1003",
+            "start": "2026-11-23T10:00:00",
+            "hours": 2,
+            "validation": {
+              "time": "2026-11-15 20:00:00,306",
+              "result": "ok"
+            },
+            "write": {
+              "time": "2026-11-15 20:00:00,432",
+              "id": "b-4ee8"
+            }
+          }
+        ]
+      },
+      {
+        "room": "Β-2",
+        "requests": [
+          {
+            "correlation": "084dc4ac",
+            "student": "2932",
+            "start": "2026-11-26T11:00:00",
+            "hours": 1,
+            "validation": {
+              "time": "2026-11-15 20:00:02,037",
+              "result": "ok"
+            },
+            "write": {
+              "time": "2026-11-15 20:00:02,189",
+              "id": "b-4eee"
+            }
+          },
+          {
+            "correlation": "1641b0f6",
+            "student": "2466",
+            "start": "2026-11-26T10:00:00",
+            "hours": 2,
+            "validation": {
+              "time": "2026-11-15 20:00:02,021",
+              "result": "ok"
+            },
+            "write": {
+              "time": "2026-11-15 20:00:02,188",
+              "id": "b-4eeb"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "incident_02": {
+    "time": "2026-11-19T12:16:00",
+    "window_start": "2026-10-20T12:16:00",
+    "in_window": [
+      "b-4f02",
+      "b-51c3"
+    ],
+    "outside_window": [
+      "b-0802"
+    ],
+    "count_30_days": 2
+  }
+}

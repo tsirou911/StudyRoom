@@ -1,0 +1,7 @@
+incident,test,requirements,test_file,code,status
+INC-01,TC-INC01-01,FR-06,studyroom/tests/incidents/test_inc01.py,studyroom/src/studyroom/booking.py,passed
+INC-01,TC-INC01-02,FR-06,studyroom/tests/incidents/test_inc01.py,studyroom/src/studyroom/booking.py,passed
+INC-01,TC-INC01-03,FR-40/FR-41/FR-42,studyroom/tests/incidents/test_inc01.py,studyroom/src/studyroom/waitlist.py,passed
+INC-01,TC-INC01-04,API1/FR-06,studyroom/tests/incidents/test_inc01.py,studyroom/src/studyroom/booking.py,passed
+INC-02,TC-INC02-01,FR-14/FR-15/FR-22,studyroom/tests/incidents/test_inc02.py,studyroom/src/studyroom/penalties.py,passed
+INC-02,TC-INC02-02,FR-14/FR-21,studyroom/tests/incidents/test_inc02.py,studyroom/src/studyroom/penalties.py,passed

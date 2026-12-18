@@ -1,0 +1,17 @@
+{
+  "before_full": {
+    "passed": 386,
+    "xfailed": 18,
+    "skipped": 1,
+    "failed": 2
+  },
+  "before_inc01_20": {
+    "failed": 20
+  },
+  "after_inc01_20": {
+    "passed": 20
+  },
+  "before_commit": "f87f5bc",
+  "fix_inc01": "ad923f3",
+  "fix_inc02": "a78db02"
+}

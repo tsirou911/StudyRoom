@@ -169,6 +169,12 @@ def expire(now=None):
     return expired
 
 def process(room_code, day, now=None):
+    # Keep selection and promotion in the same critical section as booking creation.
+    with store.booking_lock:
+        return _process_locked(room_code, day, now)
+
+
+def _process_locked(room_code, day, now):
     if now is None:
         now = dependencies.clock.now()
 

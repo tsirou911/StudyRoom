@@ -5,16 +5,17 @@ from __future__ import annotations
 from datetime import timedelta
 
 from . import notify, rules, store
-from .models import ACTIVE, AUTO_CANCELLED, MISSED_STATUSES
+from .models import ACTIVE, AUTO_CANCELLED, LATE_CANCEL, MISSED_STATUSES
 
 
 def count_missed(student_id, now) -> int:
     """Χαμένες κρατήσεις του φοιτητή στις τελευταίες 30 ημέρες."""
-    since = now - timedelta(days=rules.MISSED_WINDOW_DAYS + 1)
+    since = now - timedelta(days=rules.MISSED_WINDOW_DAYS)
     count = 0
     for b in store.bookings_for_student(student_id):
         if b.status in MISSED_STATUSES:
-            if b.start >= since:
+            # A late cancellation counts immediately, even before its start.
+            if since <= b.start and (b.start <= now or b.status == LATE_CANCEL):
                 count += 1
     return count
 

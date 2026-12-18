@@ -94,23 +94,24 @@ def create_booking(
     members = members or []
     now = now or dependencies.clock.now()
 
-    error = validate_booking(
-        student_id, room_code, start, hours, members, now
-    )
+    with store.booking_lock:
+        error = validate_booking(
+            student_id, room_code, start, hours, members, now
+        )
 
-    if error:
-        raise BookingError(error)
+        if error:
+            raise BookingError(error)
 
-    booking = Booking(
-        student_id,
-        room_code,
-        start,
-        hours,
-        list(members),
-        created_at=now,
-    )
+        booking = Booking(
+            student_id,
+            room_code,
+            start,
+            hours,
+            list(members),
+            created_at=now,
+        )
 
-    store.add_booking(booking)
+        store.add_booking(booking)
 
     student = store.get_student(student_id)
 
