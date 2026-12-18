@@ -1,0 +1,112 @@
+{
+  "platform": "win32",
+  "tzset_available": false,
+  "runs": [
+    {
+      "run": "seed-1009",
+      "options": [
+        "--randomly-seed=1009"
+      ],
+      "TZ": null,
+      "exit_code": 0,
+      "outcomes": {
+        "passed": 401,
+        "xfailed": 14,
+        "skipped": 1
+      }
+    },
+    {
+      "run": "seed-2017",
+      "options": [
+        "--randomly-seed=2017"
+      ],
+      "TZ": null,
+      "exit_code": 0,
+      "outcomes": {
+        "passed": 401,
+        "xfailed": 14,
+        "skipped": 1
+      }
+    },
+    {
+      "run": "seed-3037",
+      "options": [
+        "--randomly-seed=3037"
+      ],
+      "TZ": null,
+      "exit_code": 0,
+      "outcomes": {
+        "passed": 401,
+        "xfailed": 14,
+        "skipped": 1
+      }
+    },
+    {
+      "run": "seed-4051",
+      "options": [
+        "--randomly-seed=4051"
+      ],
+      "TZ": null,
+      "exit_code": 0,
+      "outcomes": {
+        "passed": 401,
+        "xfailed": 14,
+        "skipped": 1
+      }
+    },
+    {
+      "run": "seed-5059",
+      "options": [
+        "--randomly-seed=5059"
+      ],
+      "TZ": null,
+      "exit_code": 0,
+      "outcomes": {
+        "passed": 401,
+        "skipped": 1,
+        "xfailed": 14
+      }
+    },
+    {
+      "run": "repeat-3",
+      "options": [
+        "--randomly-seed=6067",
+        "--count=3"
+      ],
+      "TZ": null,
+      "exit_code": 0,
+      "outcomes": {
+        "passed": 1203,
+        "xfailed": 42,
+        "skipped": 3
+      }
+    },
+    {
+      "run": "tz-UTC",
+      "options": [
+        "--randomly-seed=1009"
+      ],
+      "TZ": "UTC",
+      "exit_code": 0,
+      "outcomes": {
+        "passed": 401,
+        "xfailed": 14,
+        "skipped": 1
+      }
+    },
+    {
+      "run": "tz-Pacific-Auckland",
+      "options": [
+        "--randomly-seed=1009"
+      ],
+      "TZ": "Pacific/Auckland",
+      "exit_code": 0,
+      "outcomes": {
+        "passed": 401,
+        "xfailed": 14,
+        "skipped": 1
+      }
+    }
+  ],
+  "changed_tests": []
+}
